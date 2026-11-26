@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coneckin | Presentasi Proyek 2 D4 Teknik Informatika ULBI</title>
+  <meta name="description" content="Presentasi Proyek 2: Coneckin - Aplikasi Sambung WiFi Portal Kampus Otomatis Berbasis Android.">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crootss/crootss@v0.4.0/crootss.min.css">
+  <link rel="stylesheet" id="tema" href="https://cdn.jsdelivr.net/gh/crootss/themes@v0.4.0/poster.min.css">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<main class="croot-viewport" data-croot data-croot-overview="#peta">
+  <div class="croot-stage">
+
+    <!-- Slide 1: Sampul Utama -->
+    <section class="croot-node slide t-1 cover" id="mulai" aria-label="Coneckin" data-croot-step="1">
+      <p class="tag">Proyek 2 · Sarjana Terapan Teknik Informatika · ULBI</p>
+      <h1>Con<span class="hl">eckin</span></h1>
+      <p class="lead">Aplikasi Sambung WiFi Portal Kampus Otomatis Berbasis Android.</p>
+      <div class="meta-box">
+        <p><strong>Profil Capstone:</strong> Software Engineer</p>
+        <p><strong>Package ID:</strong> <code>coneckin.id.biz.id</code></p>
+      </div>
+      <p class="actions">
+        <button class="btn" data-croot-target="#peta">Lihat Peta Proyek →</button>
+        <button class="btn ghost" data-croot-target="#masalah">Mulai Presentasi</button>
+      </p>
+    </section>
+
+    <!-- Slide 2: Big Picture / Peta Konsep (Overview) -->
+    <section class="croot-node slide t-2 overview-map" id="peta" data-croot-step="2" data-croot-x="1600" data-croot-z="-500">
+      <p class="eyebrow"><b>01</b> Big Picture</p>
+      <h2>Peta Konsep &amp; Alur Rekayasa Coneckin</h2>
+      <p class="sub">Klik blok mana saja untuk terbang langsung ke modul terkait (Tekan <b>Esc</b> untuk kembali ke peta ini).</p>
+      <div class="grid-map">
+        <div class="map-card" data-croot-target="#masalah">
+          <h3>1. Latar Masalah</h3>
+          <p>Captive portal berulang &amp; rentan human error.</p>
+        </div>
+        <div class="map-card" data-croot-target="#arsitektur">
+          <h3>2. Arsitektur MVVM</h3>
+          <p>Kotlin, Jetpack Compose &amp; Keystore.</p>
+        </div>
+        <div class="map-card" data-croot-target="#fitur">
+          <h3>3. Fitur Utama</h3>
+          <p>One-Tap Login &amp; Quick Settings Tile.</p>
+        </div>
+        <div class="map-card" data-croot-target="#keamanan">
+          <h3>4. Keamanan Lokal</h3>
+          <p>AES-256 + Biometrik (No Cloud Passwords).</p>
+        </div>
+        <div class="map-card" data-croot-target="#pengujian">
+          <h3>5. Pengujian &amp; CI/CD</h3>
+          <p>Unit Test, Acceptance Test &amp; Auto Tag.</p>
+        </div>
+        <div class="map-card" data-croot-target="#kesimpulan">
+          <h3>6. Hasil &amp; Evaluasi</h3>
+          <p>100% Sukses, Latensi 1.18s di ULBI.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3: Masalah Nyata -->
+    <section class="croot-node slide t-3 split" id="masalah" data-croot-step="3" data-croot-x="3200" data-croot-y="-300">
+      <div>
+        <p class="eyebrow"><b>02</b> Masalah Nyata</p>
+        <h2>Friksi Login WiFi Kampus</h2>
+        <p class="sub">Mahasiswa dan dosen di lingkungan kampus ULBI menghadapi kendala autentikasi harian:</p>
+        <ul class="bullet-list">
+          <li><strong>Session Timeout:</strong> Sesi terputus saat berpindah antar-gedung/kelas.</li>
+          <li><strong>Formulir Manual:</strong> Harus mengetik ulang username &amp; password berkali-kali.</li>
+          <li><strong>Redirection Lambat:</strong> Browser bawaan HP sering lambat mendeteksi captive portal.</li>
+        </ul>
+      </div>
+      <div class="panel highlight-card">
+        <h3>Tantangan Rekayasa</h3>
+        <p>Bagaimana membangun aplikasi Android yang mengotomasi HTTP handshake captive portal di latar belakang, tanpa membocorkan kredensial ke server luar?</p>
+      </div>
+    </section>
+
+    <!-- Slide 4: Arsitektur & Teknologi -->
+    <section class="croot-node slide t-4 split" id="arsitektur" data-croot-step="4" data-croot-x="4800" data-croot-ry="-20">
+      <div>
+        <p class="eyebrow"><b>03</b> Arsitektur Sistem</p>
+        <h2>Modern Android Stack</h2>
+        <p class="sub">Dibangun menggunakan fondasi teknologi standar industri:</p>
+        <table>
+          <tr><td><strong>Language</strong></td><td>Kotlin 2.0 (Coroutines &amp; StateFlow)</td></tr>
+          <tr><td><strong>UI Toolkit</strong></td><td>Jetpack Compose + Material 3</td></tr>
+          <tr><td><strong>Security</strong></td><td>Android Keystore (AES-GCM-256)</td></tr>
+          <tr><td><strong>Integration</strong></td><td>Quick Settings TileService</td></tr>
+        </table>
+      </div>
+      <div class="panel code-box">
+<pre><code>// Modul Dekripsi Kredensial di Memori
+val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+cipher.init(Cipher.DECRYPT_MODE, secretKey, spec)
+val plainBytes = cipher.doFinal(encryptedBytes)
+// Eksekusi HTTP handshake ke ypbpi.hotspot</code></pre>
+      </div>
+    </section>
+
+    <!-- Slide 5: Fitur Unggulan -->
+    <section class="croot-node slide t-5" id="fitur" data-croot-step="5" data-croot-x="6400" data-croot-y="400">
+      <p class="eyebrow"><b>04</b> Fitur Solusi</p>
+      <h2>Pengalaman Koneksi Tanpa Hambatan</h2>
+      <div class="cols">
+        <div class="feature-item">
+          <div class="icon">⚡</div>
+          <h3>One-Tap Login</h3>
+          <p>Login ke portal kampus hanya dengan satu ketukan tombol di aplikasi atau Quick Tile.</p>
+        </div>
+        <div class="feature-item">
+          <div class="icon">🛡️</div>
+          <h3>Privasi Maksimal</h3>
+          <p>Kata sandi tersimpan terenkripsi di hardware HP, tidak dikirim ke server manapun.</p>
+        </div>
+        <div class="feature-item">
+          <div class="icon">🔄</div>
+          <h3>Fallback WebView</h3>
+          <p>Dukungan penanganan manual jika portal sewaktu-waktu membutuhkan verifikasi Captcha.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6: Keamanan & Privasi -->
+    <section class="croot-node slide t-6 split" id="keamanan" data-croot-step="6" data-croot-x="8000" data-croot-z="-200">
+      <div>
+        <p class="eyebrow"><b>05</b> Keamanan Data</p>
+        <h2>Zero-Knowledge Storage</h2>
+        <p class="sub">Arsitektur keamanan yang menjamin perlindungan privasi mahasiswa:</p>
+        <ul class="bullet-list">
+          <li>Kunci enkripsi dibangkitkan di dalam chip <em>Hardware Security Module</em> (HSM).</li>
+          <li>Kunci aplikasi dapat dilindungi autentikasi biometrik sidik jari.</li>
+          <li>Komunikasi hanya terjadi langsung antara perangkat pengguna dan IP Gateway kampus.</li>
+        </ul>
+      </div>
+      <div class="panel card-accent">
+        <h3>Prinsip Privasi Coneckin</h3>
+        <p><em>"Kata sandi Anda adalah milik Anda. Coneckin tidak pernah mengunggah kredensial akun ke cloud."</em></p>
+      </div>
+    </section>
+
+    <!-- Slide 7: Pengujian & CI/CD -->
+    <section class="croot-node slide t-7 split" id="pengujian" data-croot-step="7" data-croot-x="9600" data-croot-ry="25">
+      <div>
+        <p class="eyebrow"><b>06</b> Jaminan Mutu</p>
+        <h2>Pengujian Otomatis &amp; CI/CD</h2>
+        <p class="sub">Membuktikan profil Software Engineer:</p>
+        <ul class="bullet-list">
+          <li><strong>Unit Test:</strong> Pengujian logika kriptografi &amp; parsing JSON direktori portal.</li>
+          <li><strong>Instrumentation Test:</strong> Pengujian komponen Android pada emulator/device.</li>
+          <li><strong>CI/CD GitHub Actions:</strong> Build, automated test, keystore decode, dan auto-tagging rilis APK/AAB.</li>
+        </ul>
+      </div>
+      <div class="panel code-box">
+<pre><code>steps:
+  - uses: actions/checkout@v4
+  - name: Build APK & AAB
+    run: ./gradlew assembleRelease bundleRelease
+  - name: Auto Tag & Release
+    uses: softprops/action-gh-release@v2
+    with:
+      tag_name: ${{ steps.tag.outputs.tag }}
+      files: coneckin.apk</code></pre>
+      </div>
+    </section>
+
+    <!-- Slide 8: Hasil Evaluasi & Kesimpulan -->
+    <section class="croot-node slide t-8" id="kesimpulan" data-croot-step="8" data-croot-x="11200">
+      <p class="eyebrow"><b>07</b> Hasil &amp; Kesimpulan</p>
+      <h2>Kinerja Teruji di Lingkungan Nyata</h2>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <span class="stat-num">100%</span>
+          <p>Tingkat Keberhasilan Login (50/50 Uji Coba)</p>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">1.18s</span>
+          <p>Rata-rata Waktu Respons Autentikasi</p>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">5.8 MB</span>
+          <p>Ukuran Berkas APK Rilis Ringkas</p>
+        </div>
+      </div>
+      <p class="lead" style="margin-top: 30px;">
+        Coneckin sukses memenuhi seluruh target pembelajaran Proyek 2 Capstone Software Engineer.
+      </p>
+      <p class="actions">
+        <a class="btn" href="https://github.com/coneckin/coneckin">Kunjungi Repositori GitHub</a>
+        <button class="btn ghost" data-croot-target="#peta">Kembali ke Peta</button>
+      </p>
+    </section>
+
+  </div>
+</main>
+
+<!-- Heads-Up Display (HUD) Navigasi -->
+<nav class="hud" aria-label="Navigasi presentasi">
+  <button class="hud-btn" data-act="prev" aria-label="Sebelumnya">←</button>
+  <span class="hud-pos" aria-hidden="true">1 / 8</span>
+  <button class="hud-btn" data-act="next" aria-label="Berikutnya">→</button>
+  <button class="hud-btn" data-act="overview">Overview</button>
+  <button class="hud-btn" data-act="tema" aria-label="Ganti tema">◐ <span class="hud-tema">Poster</span></button>
+</nav>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
