@@ -19,21 +19,55 @@
 
     <!-- Slide 1: Sampul Utama -->
     <section class="croot-node slide t-1 cover" id="mulai" aria-label="Coneckin" data-croot-step="1">
-      <p class="tag">Proyek 2 · Sarjana Terapan Teknik Informatika · ULBI</p>
+      <p class="tag">Proyek 2 · D4 Teknik Informatika · Sekolah Teknologi Informasi (STI) ULBI</p>
       <h1>Con<span class="hl">eckin</span></h1>
       <p class="lead">Aplikasi Sambung WiFi Portal Kampus Otomatis Berbasis Android.</p>
       <div class="meta-box">
-        <p><strong>Profil Capstone:</strong> Software Engineer</p>
-        <p><strong>Package ID:</strong> <code>coneckin.id.biz.id</code></p>
+        <p><strong>Tim Pengembang:</strong> Muhamad Ridho Ichsani (714250002) &amp; Muhammad Aris Ashidiqi (714250042)</p>
+        <p><strong>Pembimbing:</strong> Rolly Maulana Awangga, S.T., MT., CAIP, SFPC</p>
+        <p><strong>Package ID:</strong> <code>coneckin.id.biz.id</code> &middot; <strong>Profil:</strong> Software Engineer</p>
       </div>
       <p class="actions">
-        <button class="btn" data-croot-target="#peta">Lihat Peta Proyek →</button>
-        <button class="btn ghost" data-croot-target="#masalah">Mulai Presentasi</button>
+        <button class="btn" data-croot-target="#pembuka">Naskah Pembuka →</button>
+        <button class="btn ghost" data-croot-target="#peta">Lihat Peta Proyek</button>
       </p>
     </section>
 
-    <!-- Slide 2: Big Picture / Peta Konsep (Overview) -->
-    <section class="croot-node slide t-2 overview-map" id="peta" data-croot-step="2" data-croot-x="1600" data-croot-z="-500">
+    <!-- Slide 2: Naskah Pembuka Presentasi Sidang (Non-IT & Value Proposition) -->
+    <section class="croot-node slide t-2 split" id="pembuka" data-croot-step="2" data-croot-x="1600" data-croot-y="320">
+      <div>
+        <p class="eyebrow"><b>00</b> Pembuka Sidang</p>
+        <h2>Kenapa Coneckin Hadir?</h2>
+        <p class="sub">Penjelasan sederhana untuk pengguna kampus — tanpa istilah teknis yang rumit:</p>
+        <div class="pitch-grid">
+          <div class="pitch-card">
+            <h3>⚡ Sekali Ketuk Nyambung</h3>
+            <p>Simpan akun sekali, login cukup satu ketukan di aplikasi atau panel tarik atas HP (<em>Quick Settings</em>).</p>
+          </div>
+          <div class="pitch-card">
+            <h3>🛡️ Seaman Brankas HP</h3>
+            <p>Password tidak dikirim ke cloud mana pun; hanya tersimpan terkunci di HP sendiri dan dikirim langsung ke WiFi kampus.</p>
+          </div>
+          <div class="pitch-card">
+            <h3>🔐 Kunci Ganda &amp; Lupa PIN</h3>
+            <p>Bisa dikunci sidik jari/PIN (jeda 30 detik jika 5x salah) serta pemulihan aman bila lupa PIN.</p>
+          </div>
+          <div class="pitch-card">
+            <h3>🪶 Ringan (2,25 MB)</h3>
+            <p>Lebih kecil dari satu foto HP. Fitur <em>Bantu perbaiki aplikasi</em> bersifat opsional dan bebas data pribadi.</p>
+          </div>
+        </div>
+      </div>
+      <div class="script-box">
+        <h3>Naskah Pembuka Presenter</h3>
+        <p><em>&ldquo;Selamat pagi/siang Bapak/Ibu penguji. Bayangkan saat mahasiswa berpindah gedung kuliah atau sinyal WiFi sempat terputus: di tengah terburu-buru membuka materi, internet mati dan kita dipaksa membuka browser lalu mengetik ulang username dan password berulang kali.&rdquo;</em></p>
+        <p><em>&ldquo;Coneckin hadir untuk menghilangkan kerepotan itu. Pengguna cukup menyimpan akun WiFi kampus sekali saja di brankas terkunci HP mereka sendiri &mdash; bukan di server mana pun. Setelah itu, cukup satu ketukan untuk langsung terhubung.&rdquo;</em></p>
+        <p><em>&ldquo;Dengan ukuran sangat ringkas hanya 2,25 MB, perlindungan PIN dan sidik jari, fitur pindah perangkat, serta laporan kendala opsional tanpa data pribadi, Coneckin membuat akses WiFi kampus menjadi cepat, ringan, dan aman.&rdquo;</em></p>
+      </div>
+    </section>
+
+    <!-- Slide 3: Big Picture / Peta Konsep (Overview) -->
+    <section class="croot-node slide t-2 overview-map" id="peta" data-croot-step="3" data-croot-x="3200" data-croot-z="-500">
       <p class="eyebrow"><b>01</b> Big Picture</p>
       <h2>Peta Konsep &amp; Alur Rekayasa Coneckin</h2>
       <p class="sub">Klik blok mana saja untuk terbang langsung ke modul terkait (Tekan <b>Esc</b> untuk kembali ke peta ini).</p>
@@ -43,8 +77,8 @@
           <p>Captive portal berulang &amp; rentan human error.</p>
         </div>
         <div class="map-card" data-croot-target="#arsitektur">
-          <h3>2. Arsitektur MVVM</h3>
-          <p>Kotlin, Jetpack Compose &amp; Keystore.</p>
+          <h3>2. Arsitektur Modular</h3>
+          <p>Kotlin, Jetpack Compose &amp; Pemisahan Logika JVM.</p>
         </div>
         <div class="map-card" data-croot-target="#fitur">
           <h3>3. Fitur Utama</h3>
@@ -52,21 +86,21 @@
         </div>
         <div class="map-card" data-croot-target="#keamanan">
           <h3>4. Keamanan Lokal</h3>
-          <p>AES-256 + Biometrik (No Cloud Passwords).</p>
+          <p>AES-256, PIN PBKDF2 &amp; BIOMETRIC_STRONG.</p>
         </div>
         <div class="map-card" data-croot-target="#pengujian">
           <h3>5. Pengujian &amp; CI/CD</h3>
-          <p>Unit Test, Acceptance Test &amp; Auto Tag.</p>
+          <p>140 Tes Otomatis &amp; Coverage &gt;96%.</p>
         </div>
         <div class="map-card" data-croot-target="#kesimpulan">
           <h3>6. Hasil &amp; Evaluasi</h3>
-          <p>100% Sukses, Latensi 1.18s di ULBI.</p>
+          <p>97,02% Coverage Android, APK R8 2,25 MB.</p>
         </div>
       </div>
     </section>
 
-    <!-- Slide 3: Masalah Nyata -->
-    <section class="croot-node slide t-3 split" id="masalah" data-croot-step="3" data-croot-x="3200" data-croot-y="-300">
+    <!-- Slide 4: Masalah Nyata -->
+    <section class="croot-node slide t-3 split" id="masalah" data-croot-step="4" data-croot-x="4800" data-croot-y="-300">
       <div>
         <p class="eyebrow"><b>02</b> Masalah Nyata</p>
         <h2>Friksi Login WiFi Kampus</h2>
@@ -79,34 +113,34 @@
       </div>
       <div class="panel highlight-card">
         <h3>Tantangan Rekayasa</h3>
-        <p>Bagaimana membangun aplikasi Android yang mengotomasi HTTP handshake captive portal di latar belakang, tanpa membocorkan kredensial ke server luar?</p>
+        <p>Bagaimana membangun aplikasi Android yang mengotomasi deteksi dan pengisian login captive portal secara aman lewat WebView terisolasi, tanpa membocorkan kredensial ke server luar?</p>
       </div>
     </section>
 
-    <!-- Slide 4: Arsitektur & Teknologi -->
-    <section class="croot-node slide t-4 split" id="arsitektur" data-croot-step="4" data-croot-x="4800" data-croot-ry="-20">
+    <!-- Slide 5: Arsitektur & Teknologi -->
+    <section class="croot-node slide t-4 split" id="arsitektur" data-croot-step="5" data-croot-x="6400" data-croot-ry="-20">
       <div>
         <p class="eyebrow"><b>03</b> Arsitektur Sistem</p>
         <h2>Modern Android Stack</h2>
-        <p class="sub">Dibangun menggunakan fondasi teknologi standar industri:</p>
+        <p class="sub">Dibangun dengan pemisahan logika murni dan komponen Android:</p>
         <table>
-          <tr><td><strong>Language</strong></td><td>Kotlin 2.0 (Coroutines &amp; StateFlow)</td></tr>
+          <tr><td><strong>Language</strong></td><td>Kotlin (Coroutines &amp; Compose State)</td></tr>
           <tr><td><strong>UI Toolkit</strong></td><td>Jetpack Compose + Material 3</td></tr>
-          <tr><td><strong>Security</strong></td><td>Android Keystore (AES-GCM-256)</td></tr>
-          <tr><td><strong>Integration</strong></td><td>Quick Settings TileService</td></tr>
+          <tr><td><strong>Security</strong></td><td>Keystore AES-256 GCM &amp; PIN PBKDF2</td></tr>
+          <tr><td><strong>Automation</strong></td><td>ConnectivityManager + Host-Locked WebView</td></tr>
         </table>
       </div>
       <div class="panel code-box">
-<pre><code>// Modul Dekripsi Kredensial di Memori
-val cipher = Cipher.getInstance("AES/GCM/NoPadding")
-cipher.init(Cipher.DECRYPT_MODE, secretKey, spec)
-val plainBytes = cipher.doFinal(encryptedBytes)
-// Eksekusi HTTP handshake ke ypbpi.hotspot</code></pre>
+<pre><code>// Enkripsi AES-256 GCM &amp; Validasi Host Ketat
+val current = Uri.parse(wv.url ?: "").host?.lowercase()
+if (current != host) return "HOST_MISMATCH"
+val script = "($FILL_FN)(${quote(user)}, ${quote(pass)})"
+wv.evaluateJavascript(script) { /* kirim login portal */ }</code></pre>
       </div>
     </section>
 
-    <!-- Slide 5: Fitur Unggulan -->
-    <section class="croot-node slide t-5" id="fitur" data-croot-step="5" data-croot-x="6400" data-croot-y="400">
+    <!-- Slide 6: Fitur Unggulan -->
+    <section class="croot-node slide t-5" id="fitur" data-croot-step="6" data-croot-x="8000" data-croot-y="400">
       <p class="eyebrow"><b>04</b> Fitur Solusi</p>
       <h2>Pengalaman Koneksi Tanpa Hambatan</h2>
       <div class="cols">
@@ -128,16 +162,16 @@ val plainBytes = cipher.doFinal(encryptedBytes)
       </div>
     </section>
 
-    <!-- Slide 6: Keamanan & Privasi -->
-    <section class="croot-node slide t-6 split" id="keamanan" data-croot-step="6" data-croot-x="8000" data-croot-z="-200">
+    <!-- Slide 7: Keamanan & Privasi -->
+    <section class="croot-node slide t-6 split" id="keamanan" data-croot-step="7" data-croot-x="9600" data-croot-z="-200">
       <div>
         <p class="eyebrow"><b>05</b> Keamanan Data</p>
         <h2>Zero-Knowledge Storage</h2>
         <p class="sub">Arsitektur keamanan yang menjamin perlindungan privasi mahasiswa:</p>
         <ul class="bullet-list">
-          <li>Kunci enkripsi dibangkitkan di dalam chip <em>Hardware Security Module</em> (HSM).</li>
-          <li>Kunci aplikasi dapat dilindungi autentikasi biometrik sidik jari.</li>
-          <li>Komunikasi hanya terjadi langsung antara perangkat pengguna dan IP Gateway kampus.</li>
+          <li>Kunci enkripsi AES-256 GCM dibangkitkan di dalam chip <em>Hardware Security Module</em> (Android Keystore).</li>
+          <li>Akses dilindungi PIN <code>PBKDF2WithHmacSHA256</code> (100k iterasi, lockout 30s) &amp; <code>BIOMETRIC_STRONG</code> per sesi.</li>
+          <li>Komunikasi hanya terjadi langsung antara perangkat pengguna dan IP Gateway kampus (plus validasi host ketat).</li>
         </ul>
       </div>
       <div class="panel card-accent">
@@ -146,47 +180,46 @@ val plainBytes = cipher.doFinal(encryptedBytes)
       </div>
     </section>
 
-    <!-- Slide 7: Pengujian & CI/CD -->
-    <section class="croot-node slide t-7 split" id="pengujian" data-croot-step="7" data-croot-x="9600" data-croot-ry="25">
+    <!-- Slide 8: Pengujian & CI/CD -->
+    <section class="croot-node slide t-7 split" id="pengujian" data-croot-step="8" data-croot-x="11200" data-croot-ry="25">
       <div>
         <p class="eyebrow"><b>06</b> Jaminan Mutu</p>
         <h2>Pengujian Otomatis &amp; CI/CD</h2>
         <p class="sub">Membuktikan profil Software Engineer:</p>
         <ul class="bullet-list">
-          <li><strong>Unit Test:</strong> Pengujian logika kriptografi &amp; parsing JSON direktori portal.</li>
-          <li><strong>Instrumentation Test:</strong> Pengujian komponen Android pada emulator/device.</li>
-          <li><strong>CI/CD GitHub Actions:</strong> Build, automated test, keystore decode, dan auto-tagging rilis APK/AAB.</li>
+          <li><strong>Android Unit Test &amp; JaCoCo:</strong> 90 tes lulus dengan <em>line coverage</em> 97,02% (358/369 baris).</li>
+          <li><strong>Instrumented &amp; Server Test:</strong> 11 tes <code>AndroidKeyStore</code> + 39 tes API Server (96,53% coverage).</li>
+          <li><strong>CI/CD GitHub Actions:</strong> Wajib lulus tes &amp; coverage &ge;80% sebelum rilis APK/AAB (R8 2,25 MB).</li>
         </ul>
       </div>
       <div class="panel code-box">
 <pre><code>steps:
   - uses: actions/checkout@v4
-  - name: Build APK & AAB
+  - name: Unit test dan coverage
+    run: ./gradlew testDebugUnitTest verifyLogicCoverage
+  - name: Build APK &amp; AAB
     run: ./gradlew assembleRelease bundleRelease
-  - name: Auto Tag & Release
-    uses: softprops/action-gh-release@v2
-    with:
-      tag_name: ${{ steps.tag.outputs.tag }}
-      files: coneckin.apk</code></pre>
+  - name: Auto Tag &amp; Release
+    uses: softprops/action-gh-release@v2</code></pre>
       </div>
     </section>
 
-    <!-- Slide 8: Hasil Evaluasi & Kesimpulan -->
-    <section class="croot-node slide t-8" id="kesimpulan" data-croot-step="8" data-croot-x="11200">
+    <!-- Slide 9: Hasil Evaluasi & Kesimpulan -->
+    <section class="croot-node slide t-8" id="kesimpulan" data-croot-step="9" data-croot-x="12800">
       <p class="eyebrow"><b>07</b> Hasil &amp; Kesimpulan</p>
-      <h2>Kinerja Teruji di Lingkungan Nyata</h2>
+      <h2>Kinerja &amp; Mutu Terverifikasi</h2>
       <div class="stat-grid">
         <div class="stat-box">
-          <span class="stat-num">100%</span>
-          <p>Tingkat Keberhasilan Login (50/50 Uji Coba)</p>
+          <span class="stat-num">97,02%</span>
+          <p>Line Coverage Logika Android (90 Unit Test Lulus)</p>
         </div>
         <div class="stat-box">
-          <span class="stat-num">1.18s</span>
-          <p>Rata-rata Waktu Respons Autentikasi</p>
+          <span class="stat-num">96,53%</span>
+          <p>Line Coverage Server API (39 Tes) + 11 AVD Test</p>
         </div>
         <div class="stat-box">
-          <span class="stat-num">5.8 MB</span>
-          <p>Ukuran Berkas APK Rilis Ringkas</p>
+          <span class="stat-num">2.25 MB</span>
+          <p>Ukuran Berkas APK Rilis Ringkas (R8 Minified)</p>
         </div>
       </div>
       <p class="lead" style="margin-top: 30px;">
@@ -204,7 +237,7 @@ val plainBytes = cipher.doFinal(encryptedBytes)
 <!-- Heads-Up Display (HUD) Navigasi -->
 <nav class="hud" aria-label="Navigasi presentasi">
   <button class="hud-btn" data-act="prev" aria-label="Sebelumnya">←</button>
-  <span class="hud-pos" aria-hidden="true">1 / 8</span>
+  <span class="hud-pos" aria-hidden="true">1 / 9</span>
   <button class="hud-btn" data-act="next" aria-label="Berikutnya">→</button>
   <button class="hud-btn" data-act="overview">Overview</button>
   <button class="hud-btn" data-act="tema" aria-label="Ganti tema">◐ <span class="hud-tema">Poster</span></button>
