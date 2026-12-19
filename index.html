@@ -4,244 +4,613 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Coneckin | Presentasi Proyek 2 D4 Teknik Informatika ULBI</title>
-  <meta name="description" content="Presentasi Proyek 2: Coneckin - Aplikasi Sambung WiFi Portal Kampus Otomatis Berbasis Android.">
+  <meta name="description" content="Presentasi Proyek 2: Coneckin, aplikasi Android untuk login WiFi kampus (captive portal) dengan satu ketukan.">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crootss/crootss@v0.4.0/crootss.min.css">
-  <link rel="stylesheet" id="tema" href="https://cdn.jsdelivr.net/gh/crootss/themes@v0.4.0/poster.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crootss/crootss@v0.6.0/crootss.min.css" onerror="this.onerror=null;this.href='vendor/crootss.min.css'">
   <link rel="stylesheet" href="site.css">
 </head>
 <body>
+<div id="prog"></div>
 
 <main class="croot-viewport" data-croot data-croot-overview="#peta">
   <div class="croot-stage">
 
-    <!-- Slide 1: Sampul Utama -->
-    <section class="croot-node slide t-1 cover" id="mulai" aria-label="Coneckin" data-croot-step="1">
-      <p class="tag">Proyek 2 · D4 Teknik Informatika · Sekolah Teknologi Informasi (STI) ULBI</p>
-      <h1>Con<span class="hl">eckin</span></h1>
-      <p class="lead">Aplikasi Sambung WiFi Portal Kampus Otomatis Berbasis Android.</p>
-      <div class="meta-box">
-        <p><strong>Tim Pengembang:</strong> Muhamad Ridho Ichsani (714250002) &amp; Muhammad Aris Ashidiqi (714250042)</p>
-        <p><strong>Pembimbing:</strong> Rolly Maulana Awangga, S.T., MT., CAIP, SFPC</p>
-        <p><strong>Package ID:</strong> <code>coneckin.id.biz.id</code> &middot; <strong>Profil:</strong> Software Engineer</p>
-      </div>
-      <p class="actions">
-        <button class="btn" data-croot-target="#pembuka">Naskah Pembuka →</button>
-        <button class="btn ghost" data-croot-target="#peta">Lihat Peta Proyek</button>
-      </p>
-    </section>
-
-    <!-- Slide 2: Naskah Pembuka Presentasi Sidang (Non-IT & Value Proposition) -->
-    <section class="croot-node slide t-2 split" id="pembuka" data-croot-step="2" data-croot-x="1600" data-croot-y="320">
-      <div>
-        <p class="eyebrow"><b>00</b> Pembuka Sidang</p>
-        <h2>Kenapa Coneckin Hadir?</h2>
-        <p class="sub">Penjelasan sederhana untuk pengguna kampus — tanpa istilah teknis yang rumit:</p>
-        <div class="pitch-grid">
-          <div class="pitch-card">
-            <h3>⚡ Sekali Ketuk Nyambung</h3>
-            <p>Simpan akun sekali, login cukup satu ketukan di aplikasi atau panel tarik atas HP (<em>Quick Settings</em>).</p>
-          </div>
-          <div class="pitch-card">
-            <h3>🛡️ Seaman Brankas HP</h3>
-            <p>Password tidak dikirim ke cloud mana pun; hanya tersimpan terkunci di HP sendiri dan dikirim langsung ke WiFi kampus.</p>
-          </div>
-          <div class="pitch-card">
-            <h3>🔐 Kunci Ganda &amp; Lupa PIN</h3>
-            <p>Bisa dikunci sidik jari/PIN (jeda 30 detik jika 5x salah) serta pemulihan aman bila lupa PIN.</p>
-          </div>
-          <div class="pitch-card">
-            <h3>🪶 Ringan (2,32 MB)</h3>
-            <p>Lebih kecil dari satu foto HP, mendukung update langsung di aplikasi &amp; laporan kendala tanpa data pribadi.</p>
-          </div>
+    <!-- ================= 1. SAMPUL ================= -->
+    <section class="croot-node slide cover" id="mulai" aria-label="Sampul Coneckin" data-croot-step="1">
+      <div class="sl">
+        <p class="tag rv">Proyek 2 · D4 Teknik Informatika · STI ULBI · 2026</p>
+        <h1 class="rv" style="--i:1">Coneckin</h1>
+        <p class="lead rv" style="--i:2">Login WiFi kampus cukup <span class="hl">satu ketukan</span>. Aplikasi Android dengan data akun terenkripsi di HP sendiri.</p>
+        <div class="who rv" style="--i:3">
+          <span><b>Muhamad Ridho Ichsani</b> (714250002) &amp; <b>Muhammad Aris Ashidiqi</b> (714250042)</span>
+          <span>Pembimbing: Rolly Maulana Awangga, S.T., M.T., CAIP</span>
         </div>
-      </div>
-      <div class="script-box">
-        <h3>Naskah Pembuka Presenter</h3>
-        <p><em>&ldquo;Selamat pagi/siang Bapak/Ibu penguji. Bayangkan saat mahasiswa berpindah gedung kuliah atau sinyal WiFi sempat terputus: di tengah terburu-buru membuka materi, internet mati dan kita dipaksa membuka browser lalu mengetik ulang username dan password berulang kali.&rdquo;</em></p>
-        <p><em>&ldquo;Coneckin hadir untuk menghilangkan kerepotan itu. Pengguna cukup menyimpan akun WiFi kampus sekali saja di brankas terkunci HP mereka sendiri &mdash; bukan di server mana pun. Setelah itu, cukup satu ketukan atau dari notifikasi cepat untuk langsung terhubung.&rdquo;</em></p>
-        <p><em>&ldquo;Dengan ukuran sangat ringkas hanya 2,32 MB, perlindungan PIN dan sidik jari, cadangan terenkripsi untuk pindah perangkat, serta update langsung di dalam aplikasi, Coneckin membuat akses WiFi kampus menjadi cepat, ringan, dan aman.&rdquo;</em></p>
+        <div class="acts rv" style="--i:4">
+          <button class="btn" data-croot-target="#masalah">Mulai →</button>
+          <button class="btn ghost" data-croot-target="#peta">Peta presentasi</button>
+        </div>
+        <div class="icon-wrap pp" style="--i:2">
+          <img class="app-icon" src="img/ikon-coneckin.png" alt="Ikon aplikasi Coneckin">
+          <div class="chip c1">Versi 1.0.27<small>rilis terbaru</small></div>
+          <div class="chip c2"><b data-count="170">170</b> tes lulus<small>JVM + instrumented + server</small></div>
+          <div class="chip c3"><b data-count="97.25" data-dec="2">97,25</b>% coverage<small>65 kelas logika Android</small></div>
+        </div>
+        <aside class="croot-notes" data-detik="20">
+          <p><b class="r">RIDHO</b> Assalamualaikum warahmatullahi wabarakatuh. Selamat pagi, Bapak dan Ibu penguji. Kami dari D4 Teknik Informatika. Saya Muhamad Ridho Ichsani.</p>
+          <p><b class="a">ARIS</b> Dan saya Muhammad Aris Ashidiqi. Hari ini kami mempresentasikan Proyek 2 kami, yaitu Coneckin: aplikasi Android yang membuat login WiFi kampus cukup dengan satu ketukan, dan datanya aman di HP sendiri.</p>
+          <p class="act">Layar: sampul. Tekan Spasi atau panah kanan untuk lanjut.</p>
+          <p class="q"><b>Kemungkinan tanya:</b> Arti "Hybrid CRUD" di judul laporan? Jawab: data akun di-CRUD secara lokal di HP (terenkripsi), sedangkan direktori portal, konfigurasi, dan laporan masalah di-CRUD di server (Node.js + MongoDB).</p>
+        </aside>
       </div>
     </section>
 
-    <!-- Slide 3: Big Picture / Peta Konsep (Overview) -->
-    <section class="croot-node slide t-2 overview-map" id="peta" data-croot-step="3" data-croot-x="3200" data-croot-z="-500">
-      <p class="eyebrow"><b>01</b> Big Picture</p>
-      <h2>Peta Konsep &amp; Alur Rekayasa Coneckin</h2>
-      <p class="sub">Klik blok mana saja untuk terbang langsung ke modul terkait (Tekan <b>Esc</b> untuk kembali ke peta ini).</p>
-      <div class="grid-map">
-        <div class="map-card" data-croot-target="#masalah">
-          <h3>1. Latar Masalah</h3>
-          <p>Captive portal berulang &amp; rentan human error.</p>
+    <!-- ================= 2. MASALAH DAN SOLUSI ================= -->
+    <section class="croot-node slide" id="masalah" aria-label="Masalah dan solusi" data-croot-step="2" data-croot-x="1700" data-croot-y="-240" data-croot-ry="-8">
+      <div class="sl">
+        <p class="eyebrow rv"><b>01</b> Latar belakang</p>
+        <h2 class="rv" style="--i:1">Pindah kelas, login lagi. Berulang.</h2>
+        <div class="row" style="margin-top:12px">
+          <div class="col card before rv" style="--i:2">
+            <h3>Tanpa Coneckin</h3>
+            <ol>
+              <li>Pindah gedung atau sinyal sempat putus</li>
+              <li>Sesi WiFi berakhir, internet mati</li>
+              <li>Buka browser, tunggu halaman portal</li>
+              <li>Ketik ulang username dan password</li>
+              <li>Tekan login, cek apakah berhasil</li>
+            </ol>
+            <p class="loop">↻ diulang setiap kali sesi habis</p>
+          </div>
+          <div class="col card after rv" style="--i:3">
+            <h3>Dengan Coneckin</h3>
+            <button class="demo-btn" id="demo-btn" type="button">Login WiFi</button>
+            <div class="demo-state" id="demo-state">Ketuk tombol di atas</div>
+            <div class="facts">
+              <span class="pill g">akun disimpan sekali</span>
+              <span class="pill b">terenkripsi di HP</span>
+              <span class="pill a">APK sekitar 2,4 MB</span>
+            </div>
+          </div>
         </div>
-        <div class="map-card" data-croot-target="#arsitektur">
-          <h3>2. Arsitektur Modular</h3>
-          <p>Kotlin, Jetpack Compose &amp; Pemisahan Logika JVM.</p>
-        </div>
-        <div class="map-card" data-croot-target="#fitur">
-          <h3>3. Fitur Utama</h3>
-          <p>One-Tap Login &amp; Quick Settings Tile.</p>
-        </div>
-        <div class="map-card" data-croot-target="#keamanan">
-          <h3>4. Keamanan Lokal</h3>
-          <p>AES-256, PIN PBKDF2 &amp; BIOMETRIC_STRONG.</p>
-        </div>
-        <div class="map-card" data-croot-target="#pengujian">
-          <h3>5. Pengujian &amp; CI/CD</h3>
-          <p>164 Tes Otomatis &amp; Coverage &gt;96%.</p>
-        </div>
-        <div class="map-card" data-croot-target="#kesimpulan">
-          <h3>6. Hasil &amp; Evaluasi</h3>
-          <p>97,20% Coverage Android, APK R8 2,32 MB.</p>
-        </div>
+        <div class="vs rv" style="--i:4"><b class="a">5</b><span class="u">langkah manual</span><i>→</i><b class="b">1</b><span>ketukan. Deteksi portal, isi login, dan cek koneksi dikerjakan aplikasi.</span></div>
+        <div class="foot"><span>Coneckin · Proyek 2</span><span>latar belakang</span></div>
+        <aside class="croot-notes" data-detik="60">
+          <p><b class="r">RIDHO</b> Kami mulai dari masalah yang kami alami sendiri. WiFi kampus memakai halaman login yang disebut captive portal. Setiap pindah gedung atau sinyal sempat putus, kita harus membuka browser dan mengetik ulang username dan password. Terus berulang.</p>
+          <p><b class="r">RIDHO</b> Coneckin menghilangkan pengulangan itu. Akun disimpan sekali di HP dalam keadaan terenkripsi. Setelah itu cukup satu ketukan di aplikasi, atau dari panel notifikasi cepat.</p>
+          <p><b class="a">ARIS</b> Silakan lihat tombol di layar ini. Ini simulasi sederhana: satu ketukan, lalu tersambung. Ukuran aplikasinya juga ringan, sekitar 2,4 megabita.</p>
+          <p class="act">Layar: klik tombol "Login WiFi" biru di kanan, lalu tunggu hasilnya.</p>
+          <p><b class="a">ARIS</b> Presentasi kami ikuti urutan ini: fitur dan CRUD, arsitektur dan alur login, keamanan, perancangan dan kode, pengujian dan coverage, lalu CI/CD dan kesimpulan. Kalau Bapak atau Ibu ingin melihat bagian tertentu, kami bisa langsung berpindah lewat peta (tombol Esc).</p>
+          <p class="q"><b>Kemungkinan tanya:</b> Kenapa tidak cukup pakai simpan password di browser? Jawab: Coneckin bukan sekadar menyimpan password. Aplikasi mendeteksi portal lewat probe generate_204, mengisi formulir hanya pada host yang terdaftar, lalu memeriksa apakah koneksi benar-benar berhasil.</p>
+        </aside>
       </div>
     </section>
 
-    <!-- Slide 4: Masalah Nyata -->
-    <section class="croot-node slide t-3 split" id="masalah" data-croot-step="4" data-croot-x="4800" data-croot-y="-300">
-      <div>
-        <p class="eyebrow"><b>02</b> Masalah Nyata</p>
-        <h2>Friksi Login WiFi Kampus</h2>
-        <p class="sub">Mahasiswa dan dosen di lingkungan kampus ULBI menghadapi kendala autentikasi harian:</p>
-        <ul class="bullet-list">
-          <li><strong>Session Timeout:</strong> Sesi terputus saat berpindah antar-gedung/kelas.</li>
-          <li><strong>Formulir Manual:</strong> Harus mengetik ulang username &amp; password berkali-kali.</li>
-          <li><strong>Redirection Lambat:</strong> Browser bawaan HP sering lambat mendeteksi captive portal.</li>
-        </ul>
-      </div>
-      <div class="panel highlight-card">
-        <h3>Tantangan Rekayasa</h3>
-        <p>Bagaimana membangun aplikasi Android yang mengotomasi deteksi dan pengisian login captive portal secara aman lewat WebView terisolasi, tanpa membocorkan kredensial ke server luar?</p>
+    <!-- ================= 3. PETA ================= -->
+    <section class="croot-node slide" id="peta" aria-label="Peta presentasi" data-croot-x="3400" data-croot-y="0" data-croot-z="-300">
+      <div class="sl">
+        <p class="eyebrow rv"><b>02</b> Peta presentasi</p>
+        <h2 class="rv" style="--i:1">Enam bagian, sekitar 11 menit</h2>
+        <p class="sub rv" style="--i:2">Klik kotak mana saja untuk terbang ke bagian itu. Tekan <span class="mono">Esc</span> kapan saja untuk kembali ke peta ini.</p>
+        <div class="map-grid">
+          <button class="map-card pp" style="--i:1" data-croot-target="#crud"><span class="n">A</span><h3>Fitur dan CRUD</h3><p>Tambah, lihat, ubah, hapus akun WiFi, dengan bukti layar.</p><div class="who"><span class="pill a">Aris</span></div></button>
+          <button class="map-card pp" style="--i:2" data-croot-target="#arsitektur"><span class="n">B</span><h3>Arsitektur dan alur login</h3><p>Tiga bagian sistem, lalu simulasi login otomatis.</p><div class="who"><span class="pill b">Ridho</span></div></button>
+          <button class="map-card pp" style="--i:3" data-croot-target="#keamanan"><span class="n">C</span><h3>Keamanan</h3><p>Enkripsi, PIN, kunci host, dan ke mana data pergi.</p><div class="who"><span class="pill a">Aris</span></div></button>
+          <button class="map-card pp" style="--i:4" data-croot-target="#rancangan"><span class="n">D</span><h3>Perancangan dan kode</h3><p>Use case, menu, ERD, dan dokumentasi kode.</p><div class="who"><span class="pill a">Aris</span></div></button>
+          <button class="map-card pp" style="--i:5" data-croot-target="#pengujian"><span class="n">E</span><h3>Pengujian dan coverage</h3><p>170 tes, 10 skenario, coverage 97,25%.</p><div class="who"><span class="pill b">Ridho</span><span class="pill a">Aris</span></div></button>
+          <button class="map-card pp" style="--i:6" data-croot-target="#cicd"><span class="n">F</span><h3>CI/CD dan kesimpulan</h3><p>Rilis otomatis, hasil, saran, tanya jawab.</p><div class="who"><span class="pill b">Ridho</span><span class="pill a">Aris</span></div></button>
+        </div>
+        <div class="map-extra rv" style="--i:7">
+          <span>Cadangan tanya jawab:</span>
+          <button class="btn sm ghost" data-croot-target="#cad-skenario">10 skenario uji</button>
+          <button class="btn sm ghost" data-croot-target="#cad-coverage">Detail coverage</button>
+          <button class="btn sm ghost" data-croot-target="#cad-kf">15 kebutuhan ke kode</button>
+        </div>
+        <div class="foot"><span>Coneckin · Proyek 2</span><span>peta</span></div>
+        <aside class="croot-notes" data-detik="20">
+          <p><b class="a">ARIS</b> Presentasi kami ikuti urutan ini. Pertama fitur dan CRUD, karena itu inti Proyek 2. Lalu arsitektur dan alur login otomatis, keamanan, perancangan dan dokumentasi kode. Setelah itu pengujian dan code coverage, dan terakhir CI/CD serta kesimpulan.</p>
+          <p><b class="a">ARIS</b> Kalau Bapak atau Ibu ingin melihat bagian tertentu, kami bisa langsung berpindah dari peta ini.</p>
+          <p class="act">Layar: peta. Dibuka lewat tombol Peta atau Esc, tidak termasuk urutan panah.</p>
+        </aside>
       </div>
     </section>
 
-    <!-- Slide 5: Arsitektur & Teknologi -->
-    <section class="croot-node slide t-4 split" id="arsitektur" data-croot-step="5" data-croot-x="6400" data-croot-ry="-20">
-      <div>
-        <p class="eyebrow"><b>03</b> Arsitektur Sistem</p>
-        <h2>Modern Android Stack</h2>
-        <p class="sub">Dibangun dengan pemisahan logika murni dan komponen Android:</p>
-        <table>
-          <tr><td><strong>Language</strong></td><td>Kotlin (Coroutines &amp; Compose State)</td></tr>
-          <tr><td><strong>UI Toolkit</strong></td><td>Jetpack Compose + Material 3</td></tr>
-          <tr><td><strong>Security</strong></td><td>Keystore AES-256 GCM &amp; PIN PBKDF2</td></tr>
-          <tr><td><strong>Automation</strong></td><td>ConnectivityManager + Host-Locked WebView</td></tr>
+    <!-- ================= 4. FITUR DAN CRUD ================= -->
+    <section class="croot-node slide" id="crud" aria-label="Fitur dan CRUD" data-croot-step="3" data-croot-x="5100" data-croot-y="-260" data-croot-ry="8">
+      <div class="sl tabgroup">
+        <p class="eyebrow rv"><b>A</b> Fitur dan CRUD</p>
+        <h2 class="rv" style="--i:1">Empat operasi pada akun WiFi</h2>
+        <div class="crud rv" style="--i:2">
+          <div class="tabs">
+            <button class="tab on" data-tab="c" type="button"><span class="k">C</span>Create<span>Tambah akun</span></button>
+            <button class="tab" data-tab="r" type="button"><span class="k">R</span>Read<span>Daftar akun</span></button>
+            <button class="tab" data-tab="u" type="button"><span class="k">U</span>Update<span>Ubah akun</span></button>
+            <button class="tab" data-tab="d" type="button"><span class="k">D</span>Delete<span>Hapus akun</span></button>
+          </div>
+          <div class="panes">
+            <div class="pane on" data-pane="c">
+              <div class="shots"><figure><img src="img/app-tambah-akun.jpg" alt="Form tambah akun"><figcaption>form</figcaption></figure><figure><img src="img/app-tambah-galat.jpg" alt="Pesan validasi"><figcaption>validasi</figcaption></figure><figure><img src="img/app-pin-setup.jpg" alt="Dialog PIN"><figcaption>PIN pertama</figcaption></figure></div>
+              <div class="facts">
+                <div class="kv"><b>Aturan</b><span>Nama, username, dan password wajib. Alamat portal dirapikan (<code>normalizeHost</code>).</span></div>
+                <div class="kv"><b>Kode</b><span><code>checkAccountInput</code> lalu <code>withAccount</code></span></div>
+                <div class="kv"><b>Bukti</b><span>UE-02, UE-03 di ponsel; UJ-01 sampai UJ-06 di unit test</span></div>
+              </div>
+            </div>
+            <div class="pane" data-pane="r">
+              <div class="shots"><figure><img src="img/app-kosong.jpg" alt="Beranda tanpa akun"><figcaption>kondisi awal</figcaption></figure><figure><img src="img/app-home.jpg" alt="Beranda dengan akun"><figcaption>daftar akun</figcaption></figure></div>
+              <div class="facts">
+                <div class="kv"><b>Aturan</b><span>Daftar dibaca dari penyimpanan terenkripsi. Akun aktif dipilih otomatis bila belum ada pilihan.</span></div>
+                <div class="kv"><b>Kode</b><span><code>AccountRepository.load</code>, <code>activeAccount</code></span></div>
+                <div class="kv"><b>Bukti</b><span>UE-01, UE-04 di ponsel; UJ-17 sampai UJ-19 di unit test</span></div>
+              </div>
+            </div>
+            <div class="pane" data-pane="u">
+              <div class="shots"><figure><img src="img/app-pin-verify.jpg" alt="Verifikasi PIN"><figcaption>verifikasi</figcaption></figure><figure><img src="img/app-ubah-akun.jpg" alt="Layar ubah akun"><figcaption>ubah</figcaption></figure><figure><img src="img/app-ubah-berhasil.jpg" alt="Hasil ubah"><figcaption>hasil</figcaption></figure></div>
+              <div class="facts">
+                <div class="kv"><b>Aturan</b><span>Minta PIN atau kunci layar dulu. ID akun tidak berubah, daftar portalnya diganti.</span></div>
+                <div class="kv"><b>Kode</b><span><code>checkEditAccountInput</code> lalu <code>withUpdatedAccount</code></span></div>
+                <div class="kv"><b>Bukti</b><span>UE-05, UE-06 di ponsel; UJ-09 sampai UJ-13 di unit test</span></div>
+              </div>
+            </div>
+            <div class="pane" data-pane="d">
+              <div class="shots"><figure><img src="img/app-hapus-akun.jpg" alt="Konfirmasi hapus"><figcaption>konfirmasi</figcaption></figure><figure><img src="img/app-hapus-berhasil.jpg" alt="Setelah dihapus"><figcaption>terhapus</figcaption></figure><figure><img src="img/app-pin-terkunci.jpg" alt="PIN terkunci"><figcaption>PIN terkunci</figcaption></figure></div>
+              <div class="facts">
+                <div class="kv"><b>Aturan</b><span>Ada konfirmasi dan verifikasi PIN. Menghapus akun ikut menghapus semua portalnya (cascade).</span></div>
+                <div class="kv"><b>Kode</b><span><code>withoutAccount</code></span></div>
+                <div class="kv"><b>Bukti</b><span>UE-07 sampai UE-09 di ponsel; UJ-07, UJ-08, UJ-21 di unit test</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="foot"><span>Coneckin · Proyek 2</span><span>server juga punya CRUD: /portals, /config, /reports (42 tes)</span></div>
+        <aside class="croot-notes" data-detik="75">
+          <p><b class="a">ARIS</b> Fokus Proyek 2 adalah CRUD. Di Coneckin, data yang dikelola adalah akun WiFi. Mari kita lihat satu per satu.</p>
+          <p><b class="a">ARIS</b> Create: pengguna menambah akun. Kalau ada isian kosong, aplikasi menolak dan menampilkan pesan. Alamat portal juga dirapikan otomatis. Setelah akun pertama tersimpan, aplikasi meminta pengguna membuat PIN.</p>
+          <p><b class="a">ARIS</b> Read: daftar akun tampil di beranda, dibaca dari penyimpanan terenkripsi. Update: saat ikon pensil diketuk, aplikasi meminta verifikasi PIN dulu, baru data boleh diubah.</p>
+          <p><b class="a">ARIS</b> Delete: ada konfirmasi dan verifikasi PIN. Menghapus akun ikut menghapus portalnya. Kalau PIN salah lima kali, aplikasi terkunci 30 detik. Di sisi server, CRUD juga ada untuk direktori portal, konfigurasi, dan laporan, dan semuanya diuji dengan 42 tes.</p>
+          <p class="act">Layar: klik tab C, R, U, D bergantian mengikuti kalimat. Foto ponsel besar? Klik gambar bila perlu.</p>
+          <p class="q"><b>Kemungkinan tanya:</b> Datanya disimpan di mana? Jawab: akun disimpan sebagai satu dokumen JSON terenkripsi AES-256-GCM pada SharedPreferences, kuncinya di Android Keystore. Direktori portal, konfigurasi, dan laporan ada di MongoDB di server.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= 5. ARSITEKTUR ================= -->
+    <section class="croot-node slide" id="arsitektur" aria-label="Arsitektur sistem" data-croot-step="4" data-croot-x="6800" data-croot-y="60" data-croot-ry="-8">
+      <div class="sl">
+        <p class="eyebrow rv"><b>B</b> Arsitektur</p>
+        <h2 class="rv" style="--i:1">Aplikasi bicara dengan tiga pihak</h2>
+        <div class="arch">
+          <div class="device">
+            <em class="rv" style="--i:2">HP Android · aplikasi Coneckin</em>
+            <div class="layer l1 pp" style="--i:3"><b>Antarmuka</b><small>Jetpack Compose, Quick Settings Tile, notifikasi deteksi portal</small></div>
+            <div class="layer l2 pp" style="--i:4"><b>Otomasi login</b><small>PortalLogin, PortalSelection, PortalMonitor</small></div>
+            <div class="layer l3 pp" style="--i:5"><b>WebView terisolasi</b><small>kunci host, tanpa akses berkas</small></div>
+            <div class="layer l4 pp" style="--i:6"><b>Keamanan dan penyimpanan</b><small>AES-256-GCM, Android Keystore, PIN PBKDF2, cadangan terenkripsi</small></div>
+          </div>
+          <div class="link r1 rv" style="--i:7">probe, login</div>
+          <div class="ext r1 pp" style="--i:7"><span class="tagl">HTTP</span><b>Router dan portal WiFi kampus</b><small>tempat username dan password diisikan</small></div>
+          <div class="link opt r2 rv" style="--i:8">versi, laporan</div>
+          <div class="ext r2 pp" style="--i:8"><span class="tagl">HTTPS · opsional</span><b>Server API</b><small>Express 5 + MongoDB: daftar portal, info versi, laporan</small></div>
+          <div class="link opt r3 rv" style="--i:9">unduh APK</div>
+          <div class="ext r3 pp" style="--i:9"><span class="tagl">HTTPS · opsional</span><b>GitHub Releases</b><small>APK dan AAB hasil build otomatis</small></div>
+        </div>
+        <div class="foot"><span>Coneckin · Proyek 2</span><span>garis putus = sambungan opsional</span></div>
+        <aside class="croot-notes" data-detik="55">
+          <p><b class="r">RIDHO</b> Arsitekturnya terdiri dari tiga bagian. Di dalam HP ada aplikasi dengan empat lapisan: antarmuka Compose, otomasi login, WebView yang terisolasi, dan lapisan keamanan penyimpanan.</p>
+          <p><b class="r">RIDHO</b> Aplikasi hanya berhubungan dengan tiga pihak. Pertama, portal WiFi kampus, tempat login dilakukan. Kedua, server API berbasis Node.js dan MongoDB untuk daftar portal, informasi versi, dan laporan masalah yang sifatnya opsional. Ketiga, GitHub Releases untuk mengunduh pembaruan aplikasi.</p>
+          <p><b class="r">RIDHO</b> Penting: server tidak berada di jalur login, dan password tidak pernah dikirim ke server.</p>
+          <p class="act">Layar: tunggu animasi lapisan muncul dari atas ke bawah. Tunjuk garis putus untuk "opsional".</p>
+          <p class="q"><b>Kemungkinan tanya:</b> Kenapa perlu server? Jawab: untuk direktori portal, versi minimum dan pengumuman, serta laporan masalah. Server tidak berada di jalur login, jadi login ke portal tidak bergantung padanya.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= 6. ALUR LOGIN ================= -->
+    <section class="croot-node slide" id="alur" aria-label="Alur login otomatis" data-croot-step="5" data-croot-x="8500" data-croot-y="-260" data-croot-ry="8">
+      <div class="sl">
+        <p class="eyebrow rv"><b>B</b> Alur login otomatis</p>
+        <h2 class="rv" style="--i:1">Pilih skenario, lihat jalurnya</h2>
+        <div class="flow rv" style="--i:2">
+          <div class="fl" id="fl">
+            <div class="fl-row"><div class="fl-step" data-s="1"><i>1</i>Ketuk <b>Login WiFi</b></div><div class="fl-exit nop"></div></div>
+            <div class="fl-row"><div class="fl-step" data-s="2"><i>2</i>Ikat ke WiFi, cek <span class="mono">generate_204</span></div><div class="fl-exit ok" data-x="online">204: sudah online</div></div>
+            <div class="fl-row"><div class="fl-step" data-s="3"><i>3</i>Host portal pada Location terdaftar?</div><div class="fl-exit warn" data-x="unknown">portal belum terdaftar</div></div>
+            <div class="fl-row"><div class="fl-step" data-s="4"><i>4</i>Muat login di WebView, host sama?</div><div class="fl-exit bad" data-x="mismatch">batal: HOST_MISMATCH</div></div>
+            <div class="fl-row"><div class="fl-step" data-s="5"><i>5</i>Isi username dan password, login</div><div class="fl-exit nop"></div></div>
+            <div class="fl-row"><div class="fl-step" data-s="6"><i>6</i>Probe tiap 2 detik, maks. 10 kali</div><div class="fl-exit" data-x="end">hasil akhir</div></div>
+          </div>
+          <div class="fl-side">
+            <div class="chips" id="fl-chips">
+              <button class="chip-b on" data-sc="sukses" type="button">Berhasil</button>
+              <button class="chip-b" data-sc="online" type="button">Sudah online</button>
+              <button class="chip-b" data-sc="unknown" type="button">Portal tak dikenal</button>
+              <button class="chip-b" data-sc="mismatch" type="button">Host tidak cocok</button>
+              <button class="chip-b" data-sc="timeout" type="button">Waktu habis</button>
+            </div>
+            <div class="result" id="fl-result">Pilih skenario untuk memutar ulang.</div>
+          </div>
+        </div>
+        <div class="foot"><span>Coneckin · Proyek 2</span><span>alur sesuai PortalLogin.run dan pemetaan galat</span></div>
+        <aside class="croot-notes" data-detik="70">
+          <p><b class="r">RIDHO</b> Ini alur saat tombol Login WiFi diketuk. Aplikasi mengikat prosesnya ke jaringan WiFi, lalu memeriksa koneksi lewat alamat uji generate_204. Kalau jawabannya 204, artinya perangkat sudah online dan tidak ada yang perlu dilakukan.</p>
+          <p><b class="r">RIDHO</b> Kalau bukan 204, ada pengalihan ke halaman portal. Aplikasi membaca host dari pengalihan itu dan memeriksa apakah host tersebut terdaftar. Kalau terdaftar, halaman login dimuat di WebView. Host halaman harus sama persis dengan host terdaftar. Kalau berbeda, login dibatalkan dengan kode HOST_MISMATCH.</p>
+          <p><b class="a">ARIS</b> Kalau semua cocok, username dan password diisikan, tombol login ditekan, lalu aplikasi memeriksa koneksi tiap dua detik, maksimal sepuluh kali. Berhasil kalau kode 204 muncul, dan gagal dengan LOGIN_TIMEOUT kalau waktunya habis. Silakan lihat tiga skenario yang berbeda.</p>
+          <p class="act">Layar: skenario "Berhasil" otomatis berjalan. Klik "Sudah online", "Host tidak cocok", dan "Waktu habis" bergantian.</p>
+          <p class="q"><b>Kemungkinan tanya:</b> Apa itu generate_204? Jawab: alamat uji konektivitas. Kode 204 berarti internet terbuka. Kode lain berarti ada pengalihan, yaitu portal. Aplikasi memakai probe ini tanpa mengikuti pengalihan.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= 7. KEAMANAN ================= -->
+    <section class="croot-node slide" id="keamanan" aria-label="Keamanan" data-croot-step="6" data-croot-x="10200" data-croot-y="40" data-croot-ry="-8">
+      <div class="sl">
+        <p class="eyebrow rv"><b>C</b> Keamanan dan privasi</p>
+        <h2 class="rv" style="--i:1">Password tidak pernah meninggalkan HP</h2>
+        <div class="sec">
+          <div class="lay">
+            <div class="pp" style="--i:2"><b>Terenkripsi di perangkat</b><span>AES-256-GCM, kunci dibuat di Android Keystore dan tidak bisa diambil keluar. Cloud backup dimatikan.</span></div>
+            <div class="pp" style="--i:3"><b>PIN dan kunci layar</b><span>PIN diturunkan dengan PBKDF2. Ekspor, ubah, hapus meminta verifikasi. Salah 5 kali terkunci 30 detik.</span></div>
+            <div class="pp" style="--i:4"><b>Kunci host</b><span>Kredensial hanya diisi bila host halaman dan tujuan formulir sama dengan host terdaftar. Tidak turun ke HTTP.</span></div>
+            <div class="pp" style="--i:5"><b>Cadangan terenkripsi</b><span>Berkas dienkripsi dengan kata sandi. Saat impor, domain yang akan dipercaya ditampilkan dulu. Batas 1 MB.</span></div>
+          </div>
+          <div class="dfl rv" style="--i:3">
+            <h3>Ke mana data pergi?</h3>
+            <div class="chips" id="df-chips">
+              <button class="chip-b on" data-df="kred" type="button">Username dan password</button>
+              <button class="chip-b" data-df="cad" type="button">Cadangan akun</button>
+              <button class="chip-b" data-df="lap" type="button">Laporan masalah</button>
+              <button class="chip-b" data-df="upd" type="button">Pembaruan aplikasi</button>
+            </div>
+            <div class="dests" id="df-dests">
+              <div class="dest" data-d="hp"><b>HP (Keystore)</b><small></small></div>
+              <div class="dest" data-d="portal"><b>Portal WiFi kampus</b><small></small></div>
+              <div class="dest" data-d="server"><b>Server Coneckin</b><small></small></div>
+              <div class="dest" data-d="gh"><b>GitHub Releases</b><small></small></div>
+            </div>
+            <div class="dnote" id="df-note"></div>
+          </div>
+        </div>
+        <div class="foot"><span>Coneckin · Proyek 2</span><span>detail ancaman dan celah tersisa: lihat laporan Bab III dan jurnal</span></div>
+        <aside class="croot-notes" data-detik="65">
+          <p><b class="a">ARIS</b> Keamanan kami buat berlapis. Pertama, akun disimpan terenkripsi AES-256-GCM. Kuncinya dibuat di Android Keystore sehingga tidak bisa diambil keluar dari perangkat.</p>
+          <p><b class="a">ARIS</b> Kedua, akses dilindungi PIN dan kunci layar atau sidik jari. Salah lima kali, terkunci 30 detik. Ketiga, kredensial hanya diisikan kalau host halaman dan tujuan formulirnya sama dengan host yang didaftarkan pengguna. Keempat, cadangan dienkripsi dengan kata sandi, dan saat impor aplikasi menampilkan domain yang akan dipercaya.</p>
+          <p><b class="a">ARIS</b> Di sisi kanan, silakan lihat ke mana data pergi. Username dan password hanya ke HP dan ke portal kampus. Tidak pernah ke server Coneckin.</p>
+          <p class="act">Layar: klik "Username dan password", lalu "Laporan masalah" untuk membandingkan tujuan data.</p>
+          <p class="q"><b>Kemungkinan tanya:</b> Apa kelemahannya? Jawab jujur sesuai laporan: access point palsu yang meniru nama host portal belum bisa dideteksi, portal kampus memakai HTTP, dan belum ada audit independen. Deteksi jaringan palsu kami catat sebagai pengembangan lanjutan terpenting.</p>
+          <p class="q"><b>Kemungkinan tanya:</b> Bagaimana kalau HP hilang? Jawab: akun terenkripsi dan terkunci PIN atau kunci layar. Ekspor, ubah, dan hapus meminta verifikasi, dan PIN salah 5 kali mengunci aplikasi 30 detik.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= 8. PERANCANGAN ================= -->
+    <section class="croot-node slide" id="rancangan" aria-label="Perancangan" data-croot-step="7" data-croot-x="11900" data-croot-y="-260" data-croot-ry="8">
+      <div class="sl tabgroup">
+        <p class="eyebrow rv"><b>D</b> Analisis dan perancangan</p>
+        <div class="hrow rv" style="--i:1">
+          <h2>Dari masalah ke rancangan</h2>
+          <div class="stat">
+            <div class="mini"><b>15</b><span>fungsional</span></div>
+            <div class="mini"><b>10</b><span>non-fungsional</span></div>
+            <div class="mini"><b>3 + 3</b><span>struktur data</span></div>
+          </div>
+        </div>
+        <div class="des rv" style="--i:2">
+          <div class="main">
+            <div class="tabs">
+              <button class="tab on" data-tab="uc" type="button">Use case</button>
+              <button class="tab" data-tab="menu" type="button">Struktur menu</button>
+              <button class="tab" data-tab="erdl" type="button">ERD lokal</button>
+              <button class="tab" data-tab="erds" type="button">ERD server</button>
+              <button class="tab" data-tab="act" type="button">Activity login</button>
+            </div>
+            <div class="pane on" data-pane="uc"><div class="imgbox"><img data-croot-zoom src="img/dsn-usecase.svg" alt="Use case diagram"></div><p class="imgcap">Use case: 15 kebutuhan fungsional menjadi UC-01 sampai UC-15. Ketuk gambar untuk layar penuh.</p></div>
+            <div class="pane" data-pane="menu"><div class="imgbox"><img data-croot-zoom src="img/dsn-menu.svg" alt="Struktur menu"></div><p class="imgcap">Struktur menu aplikasi: lima layar beserta isinya. Ketuk gambar untuk layar penuh.</p></div>
+            <div class="pane" data-pane="erdl"><div class="imgbox"><img data-croot-zoom src="img/dsn-erd-lokal.svg" alt="ERD lokal"></div><p class="imgcap">Data di HP: tiga kelas dalam satu dokumen JSON terenkripsi (dari AccountRepository.kt). Ketuk gambar untuk layar penuh.</p></div>
+            <div class="pane" data-pane="erds"><div class="imgbox"><img data-croot-zoom src="img/dsn-erd-server.svg" alt="ERD server"></div><p class="imgcap">MongoDB coneckin_db: tiga koleksi (dari server/app.js dan lib.js). Ketuk gambar untuk layar penuh.</p></div>
+            <div class="pane" data-pane="act"><div class="imgbox"><img data-croot-zoom src="img/dsn-activity.svg" alt="Activity diagram login"></div><p class="imgcap">Activity diagram login otomatis. Ketuk gambar untuk layar penuh.</p></div>
+          </div>
+        </div>
+        <div class="foot"><span>Coneckin · Proyek 2</span><span>Bab III laporan</span></div>
+        <aside class="croot-notes" data-detik="40">
+          <p><b class="a">ARIS</b> Sebelum membangun, kami menganalisis kebutuhan: 15 kebutuhan fungsional dan 10 non-fungsional. Itu kami gambarkan dalam use case diagram, struktur menu, rancangan antarmuka, basis data, dan activity diagram.</p>
+          <p><b class="a">ARIS</b> Untuk basis data ada dua sisi. Di HP, ada tiga kelas yaitu akun, portal, dan data aplikasi, disimpan dalam satu dokumen JSON terenkripsi. Di server, MongoDB punya tiga koleksi: portal, konfigurasi, dan laporan.</p>
+          <p class="act">Layar: klik tab Use case, ERD lokal, ERD server. Ketuk gambar untuk memperbesar, Esc untuk menutup.</p>
+          <p class="q"><b>Kemungkinan tanya:</b> ERD ini diambil dari mana? Jawab: dari kode. Koleksi, indeks unik host, dan TTL 90 hari ada di server/app.js; batas panjang kolom ada di server/lib.js; struktur data di HP ada di AccountRepository.kt. Gambarnya memakai gaya MySQL Workbench, tetapi server kami MongoDB, jadi tidak ada foreign key (host hanya rujukan logis).</p>
+          <p class="q"><b>Kemungkinan tanya:</b> Kenapa lokal pakai JSON, bukan SQLite? Jawab: datanya kecil (akun dan portal), dan satu dokumen terenkripsi lebih mudah dienkripsi utuh dan dicadangkan.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= 9. DOKUMENTASI KODE ================= -->
+    <section class="croot-node slide" id="kode" aria-label="Dokumentasi kode" data-croot-step="8" data-croot-x="13600" data-croot-y="40" data-croot-ry="-8">
+      <div class="sl">
+        <p class="eyebrow rv"><b>D</b> Dokumentasi source code</p>
+        <h2 class="rv" style="--i:1">Setiap fungsi: masukan, proses, keluaran</h2>
+        <div class="doc rv" style="--i:2">
+          <div class="left"><div class="code" id="code">
+<span class="l cm" data-n="1">// Models.kt · Create: validasi isian akun</span>
+<span class="l m" data-n="2"><span class="kw">fun</span> <span class="fn">checkAccountInput</span>(</span>
+<span class="l m" data-n="3">    name: <span class="ty">String</span>, username: <span class="ty">String</span>,</span>
+<span class="l m" data-n="4">    password: <span class="ty">String</span>, hostInput: <span class="ty">String</span></span>
+<span class="l m" data-n="5">): <span class="ty">InputCheck</span> {</span>
+<span class="l p" data-n="6">    <span class="kw">if</span> (name.isBlank() || username.isBlank() ||</span>
+<span class="l p" data-n="7">        password.isEmpty()) {</span>
+<span class="l k" data-n="8">        <span class="kw">return</span> InputCheck.MissingFields</span>
+<span class="l p" data-n="9">    }</span>
+<span class="l p" data-n="10">    <span class="kw">val</span> host = <span class="fn">normalizeHost</span>(hostInput)</span>
+<span class="l k" data-n="11">        ?: <span class="kw">return</span> InputCheck.InvalidHost</span>
+<span class="l k" data-n="12">    <span class="kw">return</span> InputCheck.Valid(</span>
+<span class="l k" data-n="13">        name.trim(), username.trim(), password, host)</span>
+<span class="l" data-n="14">}</span>
+          </div>
+          <div class="tested"><b>Diuji oleh UJ-03 sampai UJ-05:</b> isian dirapikan, isian kosong dan host salah ditolak. Lima tes JUnit, semuanya lulus.</div></div>
+          <div class="side">
+            <div class="chips" id="hl-chips">
+              <button class="chip-b" data-hl="m" type="button">Masukan</button>
+              <button class="chip-b" data-hl="p" type="button">Proses</button>
+              <button class="chip-b" data-hl="k" type="button">Keluaran</button>
+              <button class="chip-b" data-hl="" type="button">Semua</button>
+            </div>
+            <div class="mpk" id="hl-note"><b>Klik salah satu</b>Cuplikan nyata dari Models.kt, dirapikan agar muat di layar.</div>
+            <div class="mpk"><b>32 segmen kode inti</b>CRUD lokal, keamanan PIN, cadangan, pemilihan portal, dan CRUD server dijelaskan baris demi baris di Bab IV.</div>
+          </div>
+        </div>
+        <div class="foot"><span>Coneckin · Proyek 2</span><span>Bab IV laporan · Lampiran kode</span></div>
+        <aside class="croot-notes" data-detik="50">
+          <p><b class="a">ARIS</b> Bagian ini menjawab syarat dokumentasi kode. Untuk setiap fungsi, kami jelaskan tiga hal: apa masukannya, apa prosesnya, dan apa keluarannya. Totalnya ada 32 segmen kode inti yang dijelaskan baris demi baris di laporan.</p>
+          <p><b class="a">ARIS</b> Contohnya fungsi checkAccountInput, yang dipakai saat Create. Masukannya empat isian: nama, username, password, dan alamat portal. Prosesnya memeriksa apakah ada yang kosong, lalu merapikan alamat portal. Keluarannya ada tiga kemungkinan: isian kurang, alamat tidak valid, atau valid dan siap disimpan.</p>
+          <p class="act">Layar: klik chip Masukan, lalu Proses, lalu Keluaran, dan baris kode yang bersangkutan akan menyala.</p>
+          <p class="q"><b>Kemungkinan tanya:</b> Kenapa fungsinya "murni"? Jawab: tidak bergantung pada Android, jadi bisa diuji cepat di JVM tanpa ponsel. Itu sebabnya coverage logika bisa diukur sampai 97,25%.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= 10. PENGUJIAN ================= -->
+    <section class="croot-node slide" id="pengujian" aria-label="Pengujian" data-croot-step="9" data-croot-x="15300" data-croot-y="-260" data-croot-ry="8">
+      <div class="sl">
+        <p class="eyebrow rv"><b>E</b> Pengujian</p>
+        <h2 class="rv" style="--i:1">Tiga lapisan uji, semuanya lulus</h2>
+        <div class="row fill" style="margin-top:6px">
+          <div class="col rv" style="--i:2">
+            <div class="big"><span data-count="170">170</span><small>tes lulus</small></div>
+            <div class="stack"><div class="s-jvm" style="flex:117">117</div><div class="s-ins" style="flex:11">11</div><div class="s-srv" style="flex:42">42</div></div>
+            <div class="tcards" id="tcards">
+              <button class="tcard j on" data-t="j" type="button"><div class="n">117</div><div class="t">unit test JVM</div></button>
+              <button class="tcard i" data-t="i" type="button"><div class="n">11</div><div class="t">instrumented</div></button>
+              <button class="tcard s" data-t="s" type="button"><div class="n">42</div><div class="t">tes server</div></button>
+            </div>
+            <div class="tnote" id="tnote"></div>
+          </div>
+          <div class="kpis rv" style="--i:4; width:380px; flex:none; align-content:start">
+            <div class="kpi"><b>10/10</b><span>skenario fungsional dan keamanan (IS-01 sampai IS-10) lulus</span></div>
+            <div class="kpi"><b>13</b><span>uji empiris di ponsel fisik (UE-01 sampai UE-13), dengan bukti layar</span></div>
+            <div class="kpi"><b>34</b><span>baris uji unit fungsi inti, dengan masukan dan keluaran (UJ-01 sampai UJ-34)</span></div>
+          </div>
+        </div>
+        <div class="foot"><span>Coneckin · Proyek 2</span><span>Bab IV laporan</span></div>
+        <aside class="croot-notes" data-detik="60">
+          <p><b class="r">RIDHO</b> Pengujian kami lakukan di tiga lapisan. Pertama, 117 unit test JVM untuk logika murni Android. Kedua, 11 instrumented test di ponsel fisik untuk Android Keystore dan penyimpanan. Ketiga, 42 tes untuk server. Totalnya 170 tes, dan semuanya lulus.</p>
+          <p><b class="r">RIDHO</b> Selain tes otomatis, sesuai syarat sidang kami menguji sepuluh skenario fungsional dan keamanan, dari IS-01 sampai IS-10, dan semuanya lulus. Ada juga 13 uji empiris langsung di ponsel dengan bukti layar, yang tadi terlihat di bagian CRUD.</p>
+          <p class="act">Layar: klik kartu 117, 11, 42 bergantian untuk melihat penjelasannya. Rincian 10 skenario ada di slide cadangan.</p>
+          <p class="q"><b>Kemungkinan tanya:</b> Tes instrumented dijalankan di mana? Jawab: di ponsel fisik Infinix X6873 dengan Android 16, 11 tes lulus. Tes ini dijalankan manual, tidak otomatis di CI.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= 11. COVERAGE ================= -->
+    <section class="croot-node slide" id="coverage" aria-label="Code coverage" data-croot-step="10" data-croot-x="17000" data-croot-y="40" data-croot-ry="-8">
+      <div class="sl">
+        <p class="eyebrow rv"><b>E</b> Code coverage</p>
+        <h2 class="rv" style="--i:1">Hampir semua baris logika teruji</h2>
+        <div class="cov rv" style="--i:2">
+          <div class="donut">
+            <svg viewBox="0 0 240 240" aria-hidden="true"><defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5aa2ff"/><stop offset="1" stop-color="#3ddc97"/></linearGradient></defs>
+              <circle class="trk" cx="120" cy="120" r="100"/><circle class="val" id="dn" cx="120" cy="120" r="100" data-pct="97.25"/></svg>
+            <div class="mid"><b><span data-count="97.25" data-dec="2">97,25</span>%</b><span>602 dari 619 baris<br>65 kelas logika</span></div>
+          </div>
+          <div class="bars" id="bars">
+            <div class="bar" data-v="100" data-t="69 dari 69 baris"><span>PIN dan kunci akses</span><div class="tr"><div class="fi"></div></div><em>100%</em></div>
+            <div class="bar" data-v="94.4" data-t="102 dari 108 baris"><span>Cadangan terenkripsi</span><div class="tr"><div class="fi"></div></div><em>94,4%</em></div>
+            <div class="bar" data-v="100" data-t="78 dari 78 baris"><span>Notifikasi portal</span><div class="tr"><div class="fi"></div></div><em>100%</em></div>
+            <div class="bar" data-v="100" data-t="28 dari 28 baris"><span>Pembaruan aplikasi</span><div class="tr"><div class="fi"></div></div><em>100%</em></div>
+            <div class="bar" data-v="100" data-t="117 dari 117 baris"><span>Model dan validasi isian</span><div class="tr"><div class="fi"></div></div><em>100%</em></div>
+            <div class="bar" data-v="100" data-t="50 dari 50 baris"><span>Repositori akun</span><div class="tr"><div class="fi"></div></div><em>100%</em></div>
+            <div class="bar" data-v="100" data-t="28 dari 28 baris"><span>Pemetaan hasil login</span><div class="tr"><div class="fi"></div></div><em>100%</em></div>
+            <div class="bar" data-v="100" data-t="35 dari 35 baris"><span>Pemilihan portal</span><div class="tr"><div class="fi"></div></div><em>100%</em></div>
+            <div class="bar" data-v="100" data-t="28 dari 28 baris"><span>Cache portal jarak jauh</span><div class="tr"><div class="fi"></div></div><em>100%</em></div>
+            <div class="bar" data-v="100" data-t="11 dari 11 baris"><span>Reporter</span><div class="tr"><div class="fi"></div></div><em>100%</em></div>
+            <div class="bar" data-v="97.5" data-t="39 dari 40 baris"><span>Antrean laporan</span><div class="tr"><div class="fi"></div></div><em>97,5%</em></div>
+            <div class="bar" data-v="63" data-t="17 dari 27 baris" data-w="1"><span>Remote (HTTP)</span><div class="tr"><div class="fi w"></div></div><em>63,0%</em></div>
+          </div>
+        </div>
+        <div class="covnote rv" style="--i:4">
+          <span class="pill g">ambang CI ≥ 80%: terpenuhi</span>
+          <span class="pill b">server: 96,84% baris</span>
+          <span class="pill a">seluruh modul termasuk layar Compose: sekitar 20,4%</span>
+        </div>
+        <div class="foot"><span>Coneckin · Proyek 2</span><span>JaCoCo · Lampiran 1 laporan · arahkan kursor ke batang</span></div>
+        <aside class="croot-notes" data-detik="50">
+          <p><b class="a">ARIS</b> Code coverage kami ukur dengan JaCoCo. Hasilnya 97,25 persen: 602 dari 619 baris pada 65 kelas logika Android sudah dijalankan oleh tes. Server juga 96,84 persen. Batas minimal di pipeline kami 80 persen, jadi rilis akan ditolak kalau di bawahnya.</p>
+          <p><b class="a">ARIS</b> Kami ingin terbuka soal ruang lingkupnya. Angka 97,25 persen hanya untuk logika non-UI. Kalau seluruh modul aplikasi dihitung, termasuk layar Compose, cakupannya sekitar 20,4 persen. Bagian terendah adalah Remote, 63 persen, dan itu sudah kami catat sebagai saran pengembangan.</p>
+          <p class="act">Layar: tunggu bar terisi. Arahkan kursor ke batang untuk melihat jumlah barisnya. Tunjuk batang kuning (Remote) saat menyebut 63 persen.</p>
+          <p class="q"><b>Kemungkinan tanya:</b> Kenapa UI tidak dihitung? Jawab: layar Compose butuh tes instrumentasi, dan itu kami catat sebagai saran lanjutan. Yang kami ukur adalah logika murni yang menjadi inti CRUD dan keamanan.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= 12. CI/CD ================= -->
+    <section class="croot-node slide" id="cicd" aria-label="CI/CD dan rilis" data-croot-step="11" data-croot-x="18700" data-croot-y="-260" data-croot-ry="8">
+      <div class="sl">
+        <p class="eyebrow rv"><b>F</b> CI/CD dan rilis</p>
+        <h2 class="rv" style="--i:1">Rilis hanya jika semua tes lulus</h2>
+        <div class="ci rv" style="--i:2">
+          <div class="pipe" id="pipe">
+            <div class="stage" data-d="1"><i>1</i><div><b>Push ke main</b><small>penggabungan pull request #4</small></div><time>commit b1850a0</time></div>
+            <div class="stage" data-d="3"><i>2</i><div><b>Unit test dan coverage</b><small>testDebugUnitTest + JaCoCo</small></div><time>44 dtk</time></div>
+            <div class="stage" data-d="1"><i>3</i><div><b>Verifikasi coverage ≥ 80%</b><small>verifyLogicCoverage</small></div><time>lulus</time></div>
+            <div class="stage" data-d="4"><i>4</i><div><b>Build APK dan AAB</b><small>assembleRelease + bundleRelease (R8)</small></div><time>1 mnt 34 dtk</time></div>
+            <div class="stage" data-d="1"><i>5</i><div><b>Rilis ke GitHub</b><small>coneckin.apk sekitar 2,4 MB</small></div><time>v1.0.27</time></div>
+            <div><button class="btn sm ghost" id="pipe-replay" type="button">↻ Putar ulang</button> <span class="pill g" style="margin-left:8px">run #27 · berhasil · 3 mnt 2 dtk</span></div>
+          </div>
+          <div class="shot">
+            <figure><img data-croot-zoom src="img/github-actions-green.jpg" alt="GitHub Actions run 27 berhasil"><figcaption>GitHub Actions run #27: hijau</figcaption></figure>
+            <figure><img data-croot-zoom src="img/landing-page-live.jpg" alt="Landing page yang tayang" style="max-height:200px;object-fit:cover;object-position:top"><figcaption>Landing page yang tayang: v1.0.27, server aktif</figcaption></figure>
+          </div>
+        </div>
+        <div class="foot"><span>Coneckin · Proyek 2</span><span>Bab IV laporan · verifikasi CI/CD dan produksi</span></div>
+        <aside class="croot-notes" data-detik="50">
+          <p><b class="r">RIDHO</b> Terakhir dari sisi teknis: CI/CD dengan GitHub Actions. Setiap perubahan yang digabung ke cabang utama menjalankan unit test dan coverage. Kalau coverage di bawah 80 persen atau ada tes gagal, rilis dihentikan.</p>
+          <p><b class="r">RIDHO</b> Kalau lulus, pipeline membangun APK dan AAB lalu menerbitkannya ke GitHub Releases. Ini run nomor 27 yang berhasil, dengan total 3 menit 2 detik, dan menghasilkan versi 1.0.27. Ukuran APK sekitar 2,4 megabita.</p>
+          <p><b class="r">RIDHO</b> Dan hasilnya sudah terverifikasi di produksi: landing page menampilkan versi terbaru, dan server API menyatakan aktif.</p>
+          <p class="act">Layar: pipeline terisi otomatis. Ketuk gambar kecil untuk memperbesar bukti.</p>
+          <p class="q"><b>Kemungkinan tanya:</b> Kenapa ukuran APK di Windows 2,33 MB tapi di Android 2,4 MB? Jawab: berkasnya sama, 2.444.848 byte. Windows menghitung 1 MB = 1.048.576 byte, Android menghitung 1 MB = 1.000.000 byte.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= 13. KESIMPULAN ================= -->
+    <section class="croot-node slide" id="kesimpulan" aria-label="Kesimpulan dan penutup" data-croot-step="12" data-croot-x="20400" data-croot-y="40" data-croot-ry="-8">
+      <div class="sl">
+        <p class="eyebrow rv"><b>F</b> Kesimpulan dan penutup</p>
+        <h2 class="rv" style="--i:1">Target Proyek 2 tercapai</h2>
+        <div class="two rv" style="--i:2">
+          <div class="card">
+            <h3>Hasil</h3>
+            <ul class="tick">
+              <li>CRUD lokal dan server berjalan dan teruji</li>
+              <li>15 kebutuhan fungsional didokumentasikan sampai ke kode</li>
+              <li>170 tes lulus, coverage logika 97,25%</li>
+              <li>10 skenario fungsional dan keamanan lulus</li>
+              <li>CI/CD menegakkan coverage ≥ 80% sebelum rilis</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Keterbatasan dan saran</h3>
+            <ul class="dot">
+              <li>Baru satu portal kampus yang diuji</li>
+              <li>Access point palsu belum terdeteksi</li>
+              <li>Tambah tes UI Compose dan tes untuk Remote (63%)</li>
+              <li>Web admin untuk portal dan laporan</li>
+              <li>Uji kegunaan terukur dengan pengguna</li>
+            </ul>
+          </div>
+        </div>
+        <div class="thx rv" style="--i:4">
+          <img src="img/ikon-coneckin.png" alt="Ikon aplikasi Coneckin">
+          <div class="tt"><b>Terima kasih</b><span>Kami siap menerima pertanyaan dan masukan dari Bapak dan Ibu penguji.</span></div>
+          <div class="qa">
+            <button class="btn sm" data-croot-target="#cad-skenario">10 skenario uji</button>
+            <button class="btn sm ghost" data-croot-target="#cad-coverage">Detail coverage</button>
+            <button class="btn sm ghost" data-croot-target="#cad-kf">15 kebutuhan ke kode</button>
+          </div>
+        </div>
+        <div class="foot"><span>github.com/coneckin/coneckin · coneckin.github.io</span><span>Bab V laporan</span></div>
+        <aside class="croot-notes" data-detik="60">
+          <p><b class="r">RIDHO</b> Kesimpulannya, target Proyek 2 tercapai. Operasi CRUD berjalan di HP dan di server. Lima belas kebutuhan fungsional sudah didokumentasikan sampai ke kode. Ada 170 tes yang lulus, coverage logika 97,25 persen, sepuluh skenario fungsional dan keamanan lulus, dan CI/CD menegakkan batas 80 persen sebelum rilis.</p>
+          <p><b class="a">ARIS</b> Kami juga mengakui keterbatasannya. Pengujian jaringan baru pada satu portal kampus. Aplikasi belum bisa membedakan portal asli dari access point palsu yang meniru nama host. Dan uji kegunaan terukur belum dilakukan.</p>
+          <p><b class="a">ARIS</b> Untuk pengembangan berikutnya, kami sarankan tes UI Compose dan tes tambahan untuk modul Remote, web admin untuk memantau portal dan laporan, dan deteksi jaringan palsu.</p>
+          <p><b class="r">RIDHO</b> Demikian presentasi kami. Terima kasih atas perhatian Bapak dan Ibu penguji.</p>
+          <p><b class="a">ARIS</b> Kami siap menjawab pertanyaan dan menerima masukan.</p>
+          <p class="act">Layar: bila ditanya, klik tombol cadangan yang sesuai di bagian bawah. Kembali ke slide ini lewat tombol "Kembali ke kesimpulan".</p>
+          <p class="q"><b>Kemungkinan tanya:</b> Apa kontribusi masing-masing anggota? Jawab sesuai pembagian kerja tim yang sebenarnya (isi sebelum sidang).</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= CADANGAN (tanpa urutan, hanya lewat klik) ================= -->
+    <section class="croot-node slide bk" id="cad-skenario" aria-label="Cadangan: sepuluh skenario" data-croot-x="3400" data-croot-y="1700">
+      <div class="sl">
+        <p class="eyebrow"><b>B1</b> Cadangan · sepuluh skenario (issues)</p>
+        <h2>IS-01 sampai IS-10: semua lulus</h2>
+        <table class="t">
+          <tr><th>ID</th><th>Skenario</th><th>Hasil yang diharapkan</th><th>Status</th></tr>
+          <tr><td>IS-01</td><td>Tambah akun baru dan validasi duplikat</td><td>Akun terenkripsi tersimpan; duplikat ditolak</td><td class="ok">Lulus</td></tr>
+          <tr><td>IS-02</td><td>Otomasi login pada portal ypbpi.hotspot</td><td>Masuk portal otomatis tanpa ketik manual</td><td class="ok">Lulus</td></tr>
+          <tr><td>IS-03</td><td>Login satu ketukan lewat Quick Settings Tile</td><td>Alur login dipicu dari panel notifikasi</td><td class="ok">Lulus</td></tr>
+          <tr><td>IS-04</td><td>Penanganan saat WiFi tidak aktif</td><td>Pesan WiFi belum tersambung dan jalan ke pengaturan</td><td class="ok">Lulus</td></tr>
+          <tr><td>IS-05</td><td>Verifikasi BIOMETRIC_STRONG saat login</td><td>Dialog kunci perangkat atau biometrik muncul</td><td class="ok">Lulus</td></tr>
+          <tr><td>IS-06</td><td>Login manual lewat WebView</td><td>Halaman portal terbuka saat formulir tidak standar</td><td class="ok">Lulus</td></tr>
+          <tr><td>IS-07</td><td>Ubah akun dan hapus akun aktif</td><td>Data terbarui; akun aktif dialihkan otomatis</td><td class="ok">Lulus</td></tr>
+          <tr><td>IS-08</td><td>Keamanan PIN: PBKDF2, penguncian, Lupa PIN</td><td>Terkunci 30 detik setelah 5 salah; reset lewat kunci layar</td><td class="ok">Lulus</td></tr>
+          <tr><td>IS-09</td><td>Ekspor dan impor terenkripsi AES-256 GCM</td><td>Impor meminta konfirmasi domain dan bebas duplikat</td><td class="ok">Lulus</td></tr>
+          <tr><td>IS-10</td><td>In-app update, notifikasi portal, build R8</td><td>HTTPS, tanda tangan APK, coverage ≥ 80%, APK sekitar 2,4 MB</td><td class="ok">Lulus</td></tr>
         </table>
-      </div>
-      <div class="panel code-box">
-<pre><code>// Enkripsi AES-256 GCM &amp; Validasi Host Ketat
-val current = Uri.parse(wv.url ?: "").host?.lowercase()
-if (current != host) return "HOST_MISMATCH"
-val script = "($FILL_FN)(${quote(user)}, ${quote(pass)})"
-wv.evaluateJavascript(script) { /* kirim login portal */ }</code></pre>
+        <p style="margin-top:12px"><button class="btn sm ghost" data-croot-target="#kesimpulan">← Kembali ke kesimpulan</button></p>
+        <aside class="croot-notes"><p>IS-02 dan IS-06 membutuhkan jaringan WiFi kampus, jadi tidak ada tangkapan layar di laporan. Skenario lain didokumentasikan di Bab IV bagian pengujian empiris.</p></aside>
       </div>
     </section>
 
-    <!-- Slide 6: Fitur Unggulan -->
-    <section class="croot-node slide t-5" id="fitur" data-croot-step="6" data-croot-x="8000" data-croot-y="400">
-      <p class="eyebrow"><b>04</b> Fitur Solusi</p>
-      <h2>Pengalaman Koneksi Tanpa Hambatan</h2>
-      <div class="cols">
-        <div class="feature-item">
-          <div class="icon">⚡</div>
-          <h3>One-Tap Login</h3>
-          <p>Login ke portal kampus hanya dengan satu ketukan tombol di aplikasi atau Quick Tile.</p>
+    <section class="croot-node slide bk" id="cad-coverage" aria-label="Cadangan: detail coverage" data-croot-x="5300" data-croot-y="1700">
+      <div class="sl">
+        <p class="eyebrow"><b>B2</b> Cadangan · detail coverage</p>
+        <h2>Apa yang diukur, dan apa yang tidak</h2>
+        <div class="two">
+          <div class="card">
+            <h3>Yang diukur</h3>
+            <ul class="tick">
+              <li>65 kelas logika non-UI Android: 602 dari 619 baris (97,25%)</li>
+              <li>Ambang CI: 80%, dicek oleh verifyLogicCoverage</li>
+              <li>Server Node.js: 96,84% baris, 92,15% cabang, 95,45% fungsi</li>
+              <li>Instrumented: 11 tes di Infinix X6873, Android 16</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Yang perlu diakui</h3>
+            <ul class="dot">
+              <li>Seluruh modul termasuk layar Compose: 14% instruksi, 34% cabang, sekitar 20,4% baris (612 dari 2.993)</li>
+              <li>Remote.kt: 17 dari 27 baris (63,0%), calon tes berikutnya</li>
+              <li>Cadangan: 102 dari 108 baris (94,4%)</li>
+              <li>Tes instrumented dijalankan manual, belum di CI</li>
+            </ul>
+          </div>
         </div>
-        <div class="feature-item">
-          <div class="icon">🛡️</div>
-          <h3>Privasi Maksimal</h3>
-          <p>Kata sandi tersimpan terenkripsi di hardware HP, tidak dikirim ke server manapun.</p>
-        </div>
-        <div class="feature-item">
-          <div class="icon">🔄</div>
-          <h3>Fallback WebView</h3>
-          <p>Dukungan penanganan manual jika portal sewaktu-waktu membutuhkan verifikasi Captcha.</p>
-        </div>
+        <p style="margin-top:12px"><button class="btn sm ghost" data-croot-target="#kesimpulan">← Kembali ke kesimpulan</button></p>
+        <aside class="croot-notes"><p>Angka ini sama dengan Lampiran 1 laporan. Bila ditanya kenapa UI tidak diukur: layar Compose memerlukan tes instrumentasi, dan itu dicatat sebagai saran.</p></aside>
       </div>
     </section>
 
-    <!-- Slide 7: Keamanan & Privasi -->
-    <section class="croot-node slide t-6 split" id="keamanan" data-croot-step="7" data-croot-x="9600" data-croot-z="-200">
-      <div>
-        <p class="eyebrow"><b>05</b> Keamanan Data</p>
-        <h2>Zero-Knowledge Storage</h2>
-        <p class="sub">Arsitektur keamanan yang menjamin perlindungan privasi mahasiswa:</p>
-        <ul class="bullet-list">
-          <li>Kunci enkripsi AES-256 GCM dibangkitkan di dalam chip <em>Hardware Security Module</em> (Android Keystore).</li>
-          <li>Akses dilindungi PIN <code>PBKDF2WithHmacSHA256</code> (100k iterasi, lockout 30s) &amp; <code>BIOMETRIC_STRONG</code> per sesi.</li>
-          <li>Komunikasi hanya terjadi langsung antara perangkat pengguna dan IP Gateway kampus (plus validasi host ketat).</li>
-        </ul>
+    <section class="croot-node slide bk" id="cad-kf" aria-label="Cadangan: kebutuhan ke kode" data-croot-x="7200" data-croot-y="1700">
+      <div class="sl">
+        <p class="eyebrow"><b>B3</b> Cadangan · kebutuhan fungsional ke kode</p>
+        <h2>15 kebutuhan, masing-masing ada kodenya</h2>
+        <table class="t" style="font-size:15px">
+          <tr><th>KF</th><th>Kebutuhan</th><th>Fungsi atau kelas</th></tr>
+          <tr><td>KF-01</td><td>Tambah akun beserta portal</td><td>checkAccountInput, withAccount</td></tr>
+          <tr><td>KF-02</td><td>Daftar akun dan akun aktif</td><td>AccountRepository.load, activeAccount</td></tr>
+          <tr><td>KF-03</td><td>Ubah akun</td><td>checkEditAccountInput, withUpdatedAccount</td></tr>
+          <tr><td>KF-04</td><td>Hapus akun beserta portalnya</td><td>withoutAccount</td></tr>
+          <tr><td>KF-05</td><td>Login portal otomatis</td><td>PortalLogin.run, pickPortal</td></tr>
+          <tr><td>KF-06</td><td>Login manual lewat WebView</td><td>ManualLoginScreen</td></tr>
+          <tr><td>KF-07</td><td>Kunci dengan PIN atau kunci perangkat</td><td>PinManager, AppLock</td></tr>
+          <tr><td>KF-08, 09</td><td>Ekspor dan impor cadangan terenkripsi</td><td>BackupCrypto, validImportedHosts, mergeImported</td></tr>
+          <tr><td>KF-10, 11</td><td>Pembaruan aplikasi dan laporan masalah</td><td>AppUpdater, Reporter, ReportQueue</td></tr>
+          <tr><td>KF-12 sampai 15</td><td>CRUD server: portal, konfigurasi, laporan</td><td>GET/POST/PUT/DELETE /portals, /config, /reports</td></tr>
+        </table>
+        <p style="margin-top:12px"><button class="btn sm ghost" data-croot-target="#kesimpulan">← Kembali ke kesimpulan</button></p>
+        <aside class="croot-notes"><p>Pemetaan lengkap ada di Bab III, tabel kebutuhan fungsional, lengkap dengan nomor use case (UC-01 sampai UC-15).</p></aside>
       </div>
-      <div class="panel card-accent">
-        <h3>Prinsip Privasi Coneckin</h3>
-        <p><em>"Kata sandi Anda adalah milik Anda. Coneckin tidak pernah mengunggah kredensial akun ke cloud."</em></p>
-      </div>
-    </section>
-
-    <!-- Slide 8: Pengujian & CI/CD -->
-    <section class="croot-node slide t-7 split" id="pengujian" data-croot-step="8" data-croot-x="11200" data-croot-ry="25">
-      <div>
-        <p class="eyebrow"><b>06</b> Jaminan Mutu</p>
-        <h2>Pengujian Otomatis &amp; CI/CD</h2>
-        <p class="sub">Membuktikan profil Software Engineer:</p>
-        <ul class="bullet-list">
-          <li><strong>Android Unit Test &amp; JaCoCo:</strong> 111 tes lulus dengan <em>line coverage</em> 97,20% (556/572 baris, 65 kelas).</li>
-          <li><strong>Instrumented &amp; Server Test:</strong> 11 tes <code>AndroidKeyStore</code> + 42 tes API Server (96,84% coverage).</li>
-          <li><strong>CI/CD GitHub Actions:</strong> Wajib lulus tes &amp; coverage &ge;80% sebelum rilis APK/AAB (R8 2,32 MB).</li>
-        </ul>
-      </div>
-      <div class="panel code-box">
-<pre><code>steps:
-  - uses: actions/checkout@v4
-  - name: Unit test dan coverage
-    run: ./gradlew testDebugUnitTest verifyLogicCoverage
-  - name: Build APK &amp; AAB
-    run: ./gradlew assembleRelease bundleRelease
-  - name: Auto Tag &amp; Release
-    uses: softprops/action-gh-release@v2</code></pre>
-      </div>
-    </section>
-
-    <!-- Slide 9: Hasil Evaluasi & Kesimpulan -->
-    <section class="croot-node slide t-8" id="kesimpulan" data-croot-step="9" data-croot-x="12800">
-      <p class="eyebrow"><b>07</b> Hasil &amp; Kesimpulan</p>
-      <h2>Kinerja &amp; Mutu Terverifikasi</h2>
-      <div class="stat-grid">
-        <div class="stat-box">
-          <span class="stat-num">97,20%</span>
-          <p>Line Coverage Logika Android (111 Unit Test Lulus)</p>
-        </div>
-        <div class="stat-box">
-          <span class="stat-num">96,84%</span>
-          <p>Line Coverage Server API (42 Tes) + 11 AVD Test</p>
-        </div>
-        <div class="stat-box">
-          <span class="stat-num">2.32 MB</span>
-          <p>Ukuran Berkas APK Rilis Ringkas (R8 Minified)</p>
-        </div>
-      </div>
-      <p class="lead" style="margin-top: 30px;">
-        Coneckin sukses memenuhi seluruh target pembelajaran Proyek 2 Capstone Software Engineer.
-      </p>
-      <p class="actions">
-        <a class="btn" href="https://github.com/coneckin/coneckin">Kunjungi Repositori GitHub</a>
-        <button class="btn ghost" data-croot-target="#peta">Kembali ke Peta</button>
-      </p>
     </section>
 
   </div>
 </main>
 
-<!-- Heads-Up Display (HUD) Navigasi -->
 <nav class="hud" aria-label="Navigasi presentasi">
   <button class="hud-btn" data-act="prev" aria-label="Sebelumnya">←</button>
-  <span class="hud-pos" aria-hidden="true">1 / 9</span>
+  <span class="hud-pos" id="hud-pos">1 / 12</span>
   <button class="hud-btn" data-act="next" aria-label="Berikutnya">→</button>
-  <button class="hud-btn" data-act="overview">Overview</button>
-  <button class="hud-btn" data-act="tema" aria-label="Ganti tema">◐ <span class="hud-tema">Poster</span></button>
+  <button class="hud-btn" data-act="overview">Peta</button>
+  <button class="hud-btn" id="naskah-btn" type="button" title="Tampilkan atau sembunyikan naskah (tombol N)">Naskah</button>
+  <span class="hud-time" id="hud-time" title="Klik untuk mengatur ulang">0:00</span>
 </nav>
+
+<section id="naskah" aria-label="Naskah presenter">
+  <header><span id="n-title">Naskah</span><span class="sp"></span><span id="n-time"></span>
+    <button type="button" id="n-minus" aria-label="Perkecil huruf">A−</button><button type="button" id="n-plus" aria-label="Perbesar huruf">A+</button>
+    <button type="button" id="n-close" aria-label="Sembunyikan naskah">×</button></header>
+  <div class="body" id="n-body"></div>
+</section>
 
 <script type="module" src="main.js"></script>
 </body>
