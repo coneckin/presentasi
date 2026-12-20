@@ -1,0 +1,5 @@
+1. Buka terminal di folder ini
+2. Pastikan python sudah terinstal, cara cek : python --version
+3. Ketik python : -m http.server 8080
+4. Setelah itu buka browser dan ketik : http://localhost:8080/ (untuk versi latihan) dan http://localhost:8080/?sidang (untuk sidang)
+5. Opsional, Ketik : powershell -ExecutionPolicy Bypass -File .\ambil-offline.ps1 (untuk membuka presentasi secara offline)
