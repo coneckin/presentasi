@@ -222,11 +222,12 @@ function show(node) {
   if (skipNext && node === current) { skipNext = false; return; }
   current = node;
   const i = slides.indexOf(node);
-  $('#hud-pos').textContent = i >= 0 ? `${i + 1} / ${slides.length}` : 'cadangan';
-  $('#prog').style.width = (i >= 0 ? ((i + 1) / slides.length) * 100 : 100) + '%';
+  const isPeta = node.id === 'peta';
+  $('#hud-pos').textContent = isPeta ? 'peta' : (i >= 0 ? `${i + 1} / ${slides.length}` : 'cadangan');
+  if (!isPeta) $('#prog').style.width = (i >= 0 ? ((i + 1) / slides.length) * 100 : 100) + '%';
   if (i > 0) startTimer();
   const notes = $('.croot-notes', node);
-  $('#n-title').textContent = (i >= 0 ? `Slide ${i + 1}/${slides.length} · ` : 'Cadangan · ') + (node.getAttribute('aria-label') || '');
+  $('#n-title').textContent = (isPeta ? 'Peta · ' : (i >= 0 ? `Slide ${i + 1}/${slides.length} · ` : 'Cadangan · ')) + (node.getAttribute('aria-label') || '');
   $('#n-time').textContent = notes?.dataset.detik ? `± ${notes.dataset.detik} dtk` : '';
   $('#n-body').innerHTML = notes ? notes.innerHTML : '';
   $('#n-body').scrollTop = 0;
@@ -235,7 +236,12 @@ function show(node) {
   hooks[node.id]?.(node);
 }
 root.addEventListener('croot:enter', (e) => show(e.target.closest('.croot-node')));
-root.addEventListener('croot:overview', () => { $('#hud-pos').textContent = 'peta'; });
+root.addEventListener('croot:overview', () => {
+  const ov = $('#peta');
+  if (ov) show(ov);
+  else $$('.slide').forEach((s) => s.classList.add('in'));
+  $('#hud-pos').textContent = 'peta';
+});
 $('[data-act="prev"]').addEventListener('click', () => deck?.prev());
 $('[data-act="next"]').addEventListener('click', () => deck?.next());
 $('[data-act="overview"]').addEventListener('click', () => deck?.overview());
