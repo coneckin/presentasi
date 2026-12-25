@@ -86,12 +86,12 @@ def usecase():
 # ---------------------------------------------------------------- MENU
 def menu():
     s = S()
-    pitch = 35.5; top = 12
+    pitch = 32.2; top = 10
     def row(i): return top + i * pitch + 15
     # urutan baris
-    items = [("Beranda (HOME)", ["Tombol Sambungkan", "Daftar akun: pilih, ubah, hapus", "Panel status dan banner info", "Dialog pembaruan aplikasi"]),
+    items = [("Beranda (HOME)", ["Tombol Login WiFi", "Daftar akun: pilih, ubah, hapus", "Panel status dan banner info", "Dialog pembaruan aplikasi"]),
              ("Tambah Akun (ADD)", []), ("Ubah Akun (EDIT)", []),
-             ("Pengaturan (SETTINGS)", ["Keamanan: PIN dan kunci perangkat", "Notifikasi portal otomatis", "Laporan masalah (opt-in)", "Cadangan: ekspor dan impor", "Direktori portal kampus"]),
+             ("Pengaturan (SETTINGS)", ["Keamanan: PIN dan kunci perangkat", "Notifikasi portal otomatis", "Laporan masalah (opt-in)", "Pembaruan aplikasi", "Cadangan: ekspor dan impor", "Pengaturan WiFi"]),
              ("Login Manual (MANUAL)", ["Halaman portal di WebView"])]
     r = 0; scr = []
     for name, leaves in items:
@@ -209,7 +209,7 @@ def activity():
     def vst(x, y1, y2, label, col):
         s.line([(x, y1), (x, y2)], col, 2, "", "ar"); s.text(x + 8, (y1 + y2) / 2 + 5, label, 14, 800, col, "start")
     # baris 1 (kiri ke kanan)
-    box(X(1), R1, ["Tekan Sambungkan", "atau Quick Tile"]); dia(X(2), R1, ["WiFi", "tersedia?"])
+    box(X(1), R1, ["Tekan Login WiFi", "atau Quick Tile"]); dia(X(2), R1, ["WiFi", "tersedia?"])
     box(X(3), R1, ["Probe", "generate_204"]); dia(X(4), R1, ["Sudah online", "(kode 204)?"])
     box(X(5), R1, ["Ambil host,", "pilih akun"])
     arrow(X(0) + 14, X(1) - HB, R1); arrow(X(1) + HB, X(2) - HD, R1)

@@ -192,7 +192,7 @@
           <div class="link r1 rv" style="--i:7">probe, login</div>
           <div class="ext r1 pp" style="--i:7"><span class="tagl">HTTP</span><b>Router dan portal WiFi kampus</b><small>tempat username dan password diisikan</small></div>
           <div class="link opt r2 rv" style="--i:8">versi, laporan</div>
-          <div class="ext r2 pp" style="--i:8"><span class="tagl">HTTPS · opsional</span><b>Server API</b><small>Express 5 + MongoDB: daftar portal, info versi, laporan</small></div>
+          <div class="ext r2 pp" style="--i:8"><span class="tagl">HTTPS · opsional</span><b>Server API &amp; Web Admin</b><small>Express 5 + MongoDB: daftar portal, info versi, laporan; dikelola via admin.html</small></div>
           <div class="link opt r3 rv" style="--i:9">unduh APK</div>
           <div class="ext r3 pp" style="--i:9"><span class="tagl">HTTPS · opsional</span><b>GitHub Releases</b><small>APK dan AAB hasil build otomatis</small></div>
         </div>
@@ -202,7 +202,7 @@
           <p><b class="r">RIDHO</b> Aplikasi hanya berhubungan dengan tiga pihak. Pertama, portal WiFi kampus, tempat login dilakukan. Kedua, server API berbasis Node.js dan MongoDB untuk daftar portal, informasi versi, dan laporan masalah yang sifatnya opsional. Ketiga, GitHub Releases untuk mengunduh pembaruan aplikasi.</p>
           <p><b class="r">RIDHO</b> Penting: server tidak berada di jalur login, dan password tidak pernah dikirim ke server.</p>
           <p class="act">Layar: tunggu animasi lapisan muncul dari atas ke bawah. Tunjuk garis putus untuk "opsional".</p>
-          <p class="q"><b>Kemungkinan tanya:</b> Kenapa perlu server? Jawab: untuk direktori portal, versi minimum dan pengumuman, serta laporan masalah. Server tidak berada di jalur login, jadi login ke portal tidak bergantung padanya.</p>
+          <p class="q"><b>Kemungkinan tanya:</b> Kenapa perlu server dan bagaimana admin mengelolanya? Jawab: server mengelola direktori portal, versi minimum dan pengumuman, serta laporan gangguan anonim melalui Dashboard Web Admin (coneckin.github.io/admin.html) ber-token Bearer. Server dan admin tidak berada di jalur login dan tidak pernah melihat kata sandi WiFi pengguna.</p>
         </aside>
       </div>
     </section>
@@ -463,7 +463,7 @@
         <aside class="croot-notes" data-detik="50">
           <p><b class="r">RIDHO</b> Terakhir dari sisi teknis: CI/CD dengan GitHub Actions. Setiap perubahan yang digabung ke cabang utama menjalankan unit test dan coverage. Kalau coverage di bawah 80 persen atau ada tes gagal, rilis dihentikan.</p>
           <p><b class="r">RIDHO</b> Kalau lulus, pipeline membangun APK dan AAB lalu menerbitkannya ke GitHub Releases. Ini run nomor 27 yang berhasil, dengan total 3 menit 2 detik, dan menghasilkan versi 1.0.27. Ukuran APK sekitar 2,4 megabita.</p>
-          <p><b class="r">RIDHO</b> Dan hasilnya sudah terverifikasi di produksi: landing page menampilkan versi terbaru, dan server API menyatakan aktif.</p>
+          <p><b class="r">RIDHO</b> Dan hasilnya sudah terverifikasi di produksi: landing page menampilkan versi terbaru, panel Web Admin tersedia di coneckin.github.io/admin.html, dan server API menyatakan aktif.</p>
           <p class="act">Layar: pipeline terisi otomatis. Ketuk gambar kecil untuk memperbesar bukti.</p>
           <p class="q"><b>Kemungkinan tanya:</b> Kenapa ukuran APK di Windows 2,33 MB tapi di Android 2,4 MB? Jawab: berkasnya sama, 2.444.848 byte. Windows menghitung 1 MB = 1.048.576 byte, Android menghitung 1 MB = 1.000.000 byte.</p>
         </aside>
@@ -479,7 +479,7 @@
           <div class="card">
             <h3>Hasil</h3>
             <ul class="tick">
-              <li>CRUD lokal dan server berjalan dan teruji</li>
+              <li>CRUD lokal, server API, dan Web Admin (admin.html) berjalan dan teruji</li>
               <li>15 kebutuhan fungsional didokumentasikan sampai ke kode</li>
               <li>170 tes lulus, coverage logika 97,25%</li>
               <li>10 skenario fungsional dan keamanan lulus</li>
@@ -492,7 +492,6 @@
               <li>Baru satu portal kampus yang diuji</li>
               <li>Access point palsu belum terdeteksi</li>
               <li>Tambah tes UI Compose dan tes untuk Remote (63%)</li>
-              <li>Web admin untuk portal dan laporan</li>
               <li>Uji kegunaan terukur dengan pengguna</li>
             </ul>
           </div>
@@ -508,9 +507,9 @@
         </div>
         <div class="foot"><span>github.com/coneckin/coneckin · coneckin.github.io</span><span>Bab V laporan</span></div>
         <aside class="croot-notes" data-detik="60">
-          <p><b class="r">RIDHO</b> Kesimpulannya, target Proyek 2 tercapai. Operasi CRUD berjalan di HP dan di server. Lima belas kebutuhan fungsional sudah didokumentasikan sampai ke kode. Ada 170 tes yang lulus, coverage logika 97,25 persen, sepuluh skenario fungsional dan keamanan lulus, dan CI/CD menegakkan batas 80 persen sebelum rilis.</p>
+          <p><b class="r">RIDHO</b> Kesimpulannya, target Proyek 2 tercapai. Operasi CRUD berjalan di HP, di server API, sekaligus dapat dikelola melalui Dashboard Web Admin di coneckin.github.io/admin.html. Lima belas kebutuhan fungsional sudah didokumentasikan sampai ke kode. Ada 170 tes yang lulus, coverage logika 97,25 persen, sepuluh skenario fungsional dan keamanan lulus, dan CI/CD menegakkan batas 80 persen sebelum rilis.</p>
           <p><b class="a">ARIS</b> Kami juga mengakui keterbatasannya. Pengujian jaringan baru pada satu portal kampus. Aplikasi belum bisa membedakan portal asli dari access point palsu yang meniru nama host. Dan uji kegunaan terukur belum dilakukan.</p>
-          <p><b class="a">ARIS</b> Untuk pengembangan berikutnya, kami sarankan tes UI Compose dan tes tambahan untuk modul Remote, web admin untuk memantau portal dan laporan, dan deteksi jaringan palsu.</p>
+          <p><b class="a">ARIS</b> Untuk pengembangan berikutnya, kami sarankan tes UI Compose dan tes tambahan untuk modul Remote, deteksi jaringan palsu, serta uji kegunaan terukur dengan pengguna pada beberapa portal kampus.</p>
           <p><b class="r">RIDHO</b> Demikian presentasi kami. Terima kasih atas perhatian Bapak dan Ibu penguji.</p>
           <p><b class="a">ARIS</b> Kami siap menjawab pertanyaan dan menerima masukan.</p>
           <p class="act">Layar: bila ditanya, klik tombol cadangan yang sesuai di bagian bawah. Kembali ke slide ini lewat tombol "Kembali ke kesimpulan".</p>
@@ -530,7 +529,7 @@
           <tr><td>IS-02</td><td>Otomasi login pada portal ypbpi.hotspot</td><td>Masuk portal otomatis tanpa ketik manual</td><td class="ok">Lulus</td></tr>
           <tr><td>IS-03</td><td>Login satu ketukan lewat Quick Settings Tile</td><td>Alur login dipicu dari panel notifikasi</td><td class="ok">Lulus</td></tr>
           <tr><td>IS-04</td><td>Penanganan saat WiFi tidak aktif</td><td>Pesan WiFi belum tersambung dan jalan ke pengaturan</td><td class="ok">Lulus</td></tr>
-          <tr><td>IS-05</td><td>Verifikasi BIOMETRIC_STRONG saat login</td><td>Dialog kunci perangkat atau biometrik muncul</td><td class="ok">Lulus</td></tr>
+          <tr><td>IS-05</td><td>Verifikasi biometrik atau kunci layar (aksi sensitif)</td><td>Dialog muncul saat ubah, hapus, ekspor akun, dan Lupa PIN</td><td class="ok">Lulus</td></tr>
           <tr><td>IS-06</td><td>Login manual lewat WebView</td><td>Halaman portal terbuka saat formulir tidak standar</td><td class="ok">Lulus</td></tr>
           <tr><td>IS-07</td><td>Ubah akun dan hapus akun aktif</td><td>Data terbarui; akun aktif dialihkan otomatis</td><td class="ok">Lulus</td></tr>
           <tr><td>IS-08</td><td>Keamanan PIN: PBKDF2, penguncian, Lupa PIN</td><td>Terkunci 30 detik setelah 5 salah; reset lewat kunci layar</td><td class="ok">Lulus</td></tr>
